@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicação de Crise contra FDIA em Smart Grids — Gerência de Projetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15181E; --muted:#6B7280; --soft:#8A93A0; --line:#E7E9EE; --paper:#FFFFFF; --paper2:#F6F7FA;
+  --indigo:#5B5BD6; --indigo-dk:#4444AE;
+  --cyan:#0E9AAa; --cyan-dk:#0B7A86;
+  --violet:#9333EA; --violet-dk:#7322C0;
+  --amber:#E08600; --amber-dk:#B96E00;
+  --red:#E5484D; --green:#23A55A; --green-dk:#1B8447;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; background:#0c0f13; overflow:hidden;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:var(--ink); }
+
+/* ---------- Palco / escala ---------- */
+#pres{ position:fixed; inset:0; }
+#viewport{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+#scaler{ width:1280px; height:720px; position:relative; transform-origin:center center; flex:none;
+  background:var(--paper); box-shadow:0 24px 70px rgba(0,0,0,.35); overflow:hidden; }
+
+/* ---------- Chrome (topo) ---------- */
+.chrome{ position:absolute; top:0; left:0; right:0; height:62px; z-index:50;
+  display:flex; align-items:center; gap:18px; padding:0 30px;
+  background:#fff; border-bottom:1px solid var(--line); }
+.brand{ display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:14px; letter-spacing:.2px; color:var(--ink); white-space:nowrap; }
+.brand .mk{ width:22px; height:22px; border-radius:7px; background:conic-gradient(from 220deg, var(--indigo), var(--violet), var(--cyan), var(--indigo)); }
+.ob-bar{ flex:1; height:9px; background:var(--line); border-radius:999px; overflow:hidden; }
+.ob-fill{ height:100%; width:4%; border-radius:999px;
+  background:linear-gradient(90deg, var(--indigo), var(--violet)); transition:width .45s cubic-bezier(.34,1.2,.64,1); }
+.ob-counter{ font-weight:800; font-size:13px; color:var(--soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.speaker{ display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:13px; color:var(--muted);
+  background:var(--paper2); border:1px solid var(--line); border-radius:999px; padding:4px 12px 4px 5px; white-space:nowrap; }
+.speaker .sa{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:10px; font-weight:900; }
+.speaker .st{ color:var(--soft); font-weight:700; font-variant-numeric:tabular-nums; }
+
+/* ---------- CTA (rodapé) ---------- */
+.ob-cta{ position:absolute; left:0; right:0; bottom:0; z-index:50; height:78px; padding:0 30px;
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  background:#fff; border-top:1px solid var(--line); }
+.foot-hint{ font-weight:600; font-size:12.5px; color:var(--soft); letter-spacing:.2px; }
+.foot-hint kbd{ font-family:inherit; background:var(--paper2); border:1px solid var(--line); border-bottom-width:2px;
+  border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; color:var(--muted); }
+.foot-actions{ display:flex; align-items:center; gap:12px; }
+.foot-back{ background:#fff; border:1.5px solid var(--line); border-bottom-width:3px; color:var(--muted);
+  font-weight:800; font-size:14px; font-family:inherit; padding:10px 18px; border-radius:13px; cursor:pointer; transition:.12s; }
+.foot-back:hover:not(:disabled){ background:var(--paper2); color:var(--ink); }
+.foot-back:active{ transform:translateY(2px); }
+.foot-back:disabled{ opacity:.35; cursor:default; }
+.duo-btn{ display:inline-flex; align-items:center; gap:9px; background:var(--indigo); color:#fff;
+  font-weight:800; font-size:15px; text-transform:uppercase; letter-spacing:.8px; font-family:inherit;
+  padding:13px 26px; border:none; border-radius:14px; box-shadow:0 4px 0 var(--indigo-dk); cursor:pointer; min-width:190px; justify-content:center;
+  transition:transform .08s, box-shadow .12s, filter .12s; }
+.duo-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); box-shadow:0 5px 0 var(--indigo-dk); }
+.duo-btn:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--indigo-dk); }
+
+/* ---------- Slide ---------- */
+.slide{ position:absolute; inset:0; background:#fff; display:none; flex-direction:column;
+  padding:92px 64px 98px; overflow:hidden; }
+.slide.active{ display:flex; animation:slideIn .34s ease both; }
+@keyframes slideIn{ from{opacity:0; transform:translateX(26px);} to{opacity:1; transform:none;} }
+
+.eyebrow{ display:inline-flex; align-items:center; gap:9px; font-weight:900; font-size:12.5px;
+  letter-spacing:1.6px; text-transform:uppercase; color:var(--indigo); }
+.eyebrow .dot{ width:9px; height:9px; border-radius:50%; background:var(--indigo); }
+.eyebrow .star{ margin-left:8px; background:var(--amber); color:#fff; font-size:10.5px; letter-spacing:.8px;
+  padding:3px 9px; border-radius:999px; }
+h1.title{ font-family:'Space Grotesk',sans-serif; font-size:48px; font-weight:700; line-height:1.05; letter-spacing:-1.4px; color:var(--ink); margin-top:14px; }
+h2.title{ font-family:'Space Grotesk',sans-serif; font-size:36px; font-weight:700; line-height:1.08; letter-spacing:-1px; color:var(--ink); margin-top:12px; }
+.subtitle{ font-size:18px; color:var(--muted); font-weight:600; line-height:1.45; margin-top:12px; max-width:1050px; }
+.stage{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:18px; min-height:0; }
+.stage.top{ justify-content:flex-start; padding-top:4px; }
+strong{ color:var(--indigo-dk); font-weight:800; }
+
+.topics{ list-style:none; display:flex; flex-direction:column; gap:13px; max-width:1040px; }
+.topics li{ display:flex; gap:15px; align-items:flex-start; font-size:19px; font-weight:600; line-height:1.4; color:var(--ink); }
+.topics li .mk{ flex:none; width:30px; height:30px; border-radius:9px; background:var(--paper2);
+  display:grid; place-items:center; font-size:16px; margin-top:1px; }
+
+.grid{ display:grid; gap:16px; }
+.grid.c2{ grid-template-columns:1fr 1fr; } .grid.c3{ grid-template-columns:repeat(3,1fr); } .grid.c4{ grid-template-columns:repeat(4,1fr); }
+.card{ background:#fff; border:1.5px solid var(--line); border-bottom-width:5px; border-radius:18px; padding:18px 22px; }
+.card .ico{ font-size:26px; display:block; margin-bottom:7px; }
+.card h3{ font-size:17px; font-weight:900; margin-bottom:5px; letter-spacing:-.2px; }
+.card h3 small{ display:block; font-size:12px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:var(--soft); margin-bottom:3px; }
+.card p{ font-size:14.5px; font-weight:600; color:var(--muted); line-height:1.4; }
+
+.cols{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.col{ border:1.5px solid var(--line); border-radius:20px; padding:22px 26px; background:#fff; }
+.col .ch{ display:inline-flex; align-items:center; gap:10px; font-weight:900; font-size:18px; margin-bottom:12px; letter-spacing:-.2px; }
+.col ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+.col li{ font-size:16px; font-weight:600; color:var(--ink); line-height:1.35; padding-left:20px; position:relative; }
+.col li::before{ content:""; position:absolute; left:0; top:8px; width:8px; height:8px; border-radius:50%; }
+.col.good{ border-color:#CDEBD8; background:#F4FBF6; }
+.col.good .ch{ color:var(--green-dk); } .col.good li::before{ background:var(--green); }
+.col.warn{ border-color:#F3D9DB; background:#FCF5F5; }
+.col.warn .ch{ color:#B23036; } .col.warn li::before{ background:var(--red); }
+
+.casebox{ border:2px solid var(--indigo); border-radius:22px; padding:24px 28px; background:linear-gradient(180deg,#fff, #FAFAFF);
+  box-shadow:0 8px 0 rgba(91,91,214,.10); }
+.casebox .kicker{ font-weight:900; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--indigo); }
+.casebox h3{ font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; letter-spacing:-.6px; margin:6px 0 10px; }
+.casebox p{ font-size:16.5px; font-weight:600; color:var(--ink); line-height:1.5; }
+.pill{ font-size:13px; font-weight:800; padding:6px 13px; border-radius:999px; background:var(--paper2); color:var(--muted); border:1px solid var(--line); display:inline-block; }
+.pill.hot{ background:#FFF3E0; color:var(--amber-dk); border-color:#F3DFBC; }
+.pill.ok{ background:#E8F7EE; color:var(--green-dk); border-color:#CDEBD8; }
+.pill.no{ background:#FCECEC; color:#B23036; border-color:#F3D9DB; }
+
+.tl{ display:flex; flex-direction:column; gap:0; max-width:1040px; }
+.tl .row{ display:grid; grid-template-columns:128px 1fr; gap:20px; align-items:start; padding:13px 0; position:relative; }
+.tl .row::before{ content:""; position:absolute; left:139px; top:0; bottom:0; width:2px; background:var(--line); }
+.tl .row:last-child::before{ display:none; }
+.tl .when{ font-weight:900; font-size:17px; color:var(--indigo-dk); text-align:right; padding-top:2px; font-variant-numeric:tabular-nums; }
+.tl .what{ position:relative; padding-left:26px; font-size:18px; font-weight:600; line-height:1.4; }
+.tl .what::before{ content:""; position:absolute; left:-9px; top:5px; width:14px; height:14px; border-radius:50%; background:#fff; border:3px solid var(--indigo); }
+.tl .what b{ color:var(--ink); font-weight:800; }
+.tl .what .know{ display:inline-block; margin-left:8px; font-size:12px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--paper2); color:var(--muted); border:1px solid var(--line); }
+
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.stat{ border-radius:20px; padding:22px 24px; color:#fff; }
+.stat .num{ font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; line-height:1; letter-spacing:-1px; }
+.stat .lbl{ font-size:14px; font-weight:700; margin-top:9px; line-height:1.3; opacity:.95; }
+.stat .meta{ font-size:12px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; opacity:.8; margin-bottom:8px; }
+.stat.a{ background:linear-gradient(135deg,var(--indigo),var(--violet)); }
+.stat.b{ background:linear-gradient(135deg,var(--cyan),#13B0A6); }
+.stat.c{ background:linear-gradient(135deg,#3B3F46,#23262C); }
+
+.crit{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.crit .item{ border:1.5px solid var(--line); border-left:5px solid var(--violet); border-radius:14px; padding:16px 20px; background:#fff; }
+.crit .item .q{ font-weight:900; font-size:17.5px; letter-spacing:-.2px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.crit .item .d{ font-size:14.5px; font-weight:600; color:var(--muted); margin-top:5px; line-height:1.4; }
+
+.note{ margin-top:6px; font-size:13.5px; font-weight:600; color:var(--soft); display:flex; align-items:center; gap:8px; }
+.note .b{ font-size:11px; font-weight:900; letter-spacing:.6px; text-transform:uppercase; background:var(--paper2); border:1px solid var(--line); color:var(--muted); padding:3px 9px; border-radius:7px; flex:none; }
+.cols.big li{ font-size:18.5px; padding-left:22px; } .cols.big .ch{ font-size:21px; margin-bottom:14px; } .cols.big ul{ gap:13px; } .cols.big .col{ padding:26px 30px; }
+.note a{ color:var(--indigo-dk); font-weight:800; text-decoration:none; }
+
+/* ===== capa ===== */
+.slide.cover{ padding:0; }
+.cover-wrap{ flex:1; display:grid; grid-template-columns:1.15fr .85fr; }
+.cover-l{ padding:74px 56px 74px; display:flex; flex-direction:column; justify-content:center;
+  background:radial-gradient(120% 120% at 0% 0%, #1A1340 0%, #221A52 40%, #2A1170 100%); color:#fff; position:relative; overflow:hidden; }
+.cover-l::after{ content:""; position:absolute; right:-120px; bottom:-120px; width:380px; height:380px; border-radius:50%;
+  background:radial-gradient(circle, rgba(147,51,234,.55), transparent 70%); filter:blur(8px); }
+.cover-tag{ font-weight:900; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#C4B5FD; }
+.cover-l h1{ font-family:'Space Grotesk',sans-serif; font-size:50px; font-weight:700; line-height:1.02; letter-spacing:-1.8px; margin:18px 0 16px; }
+.cover-hook{ font-size:20px; font-weight:600; color:#E9E4FF; line-height:1.45; max-width:540px; position:relative; z-index:1; }
+.cover-meta{ margin-top:26px; font-size:14.5px; font-weight:700; color:#C6BEEF; position:relative; z-index:1; line-height:1.6; }
+.cover-r{ padding:64px 48px; display:flex; flex-direction:column; justify-content:center; background:var(--paper2); }
+.cover-r .who{ font-weight:900; font-size:12.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+.team{ display:flex; flex-direction:column; gap:10px; }
+.member{ display:flex; align-items:center; gap:14px; background:#fff; border:1.5px solid var(--line); border-bottom-width:4px; border-radius:14px; padding:12px 16px; }
+.member .ava{ width:38px; height:38px; border-radius:11px; flex:none; display:grid; place-items:center; color:#fff; font-weight:900; font-size:15px; }
+.member .nm{ font-weight:700; font-size:15.5px; letter-spacing:-.2px; }
+.cover-r .prof{ margin-top:18px; font-size:13px; font-weight:700; color:var(--muted); line-height:1.5; }
+
+/* ===== fluxo / caminho ===== */
+.path{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.path .p{ font-weight:800; font-size:15px; padding:10px 18px; border-radius:12px; background:var(--paper2); border:1.5px solid var(--line); }
+.path .arr{ color:var(--soft); font-weight:900; }
+.flow{ display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
+.flow .fs{ position:relative; border:1.5px solid var(--line); border-bottom-width:4px; border-radius:14px; padding:12px 10px 12px; background:#fff; text-align:center; }
+.flow .fs .n{ width:26px; height:26px; border-radius:50%; background:var(--indigo); color:#fff; font-weight:900; font-size:13px; display:grid; place-items:center; margin:0 auto 7px; }
+.flow .fs .t{ font-weight:800; font-size:13.5px; line-height:1.25; }
+.flow .fs .d{ font-weight:600; font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.25; }
+.flow .fs:nth-child(2) .n,.flow .fs:nth-child(4) .n{ background:var(--cyan); }
+.flow .fs:nth-child(5) .n{ background:var(--violet); }
+.flow .fs:nth-child(6) .n{ background:var(--green); }
+.flow .fs:nth-child(7) .n{ background:var(--amber); }
+
+/* ===== matriz poder x interesse ===== */
+.mx-wrap{ display:grid; grid-template-columns:28px 1fr; gap:10px; flex:1; min-height:0; }
+.mx-y{ writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; font-weight:800; font-size:12.5px; letter-spacing:.8px; text-transform:uppercase; color:var(--soft); }
+.mx-main{ display:flex; flex-direction:column; gap:8px; min-height:0; }
+.mx{ display:grid; grid-template-columns:1fr 1.25fr; grid-template-rows:auto auto; gap:12px; }
+.qd{ border-radius:18px; padding:14px 18px 16px; border:1.5px solid var(--line); }
+.qd .qh{ font-weight:900; font-size:16.5px; letter-spacing:-.2px; }
+.qd .qs{ font-size:12px; font-weight:700; color:var(--muted); margin:1px 0 9px; }
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{ font-size:13.5px; font-weight:800; padding:6px 12px; border-radius:10px; background:#fff; border:1.5px solid var(--line); }
+.qd.sat{ background:#EEF3FF; border-color:#D5E0FF; } .qd.sat .qh{ color:var(--indigo-dk); }
+.qd.close{ background:#F1FBF4; border-color:#CDEBD8; } .qd.close .qh{ color:var(--green-dk); }
+.qd.mon{ background:var(--paper2); border-style:dashed; } .qd.mon .qh{ color:var(--muted); }
+.qd.inf{ background:#FFF7E8; border-color:#F3DFBC; } .qd.inf .qh{ color:var(--amber-dk); }
+.mx-x{ display:flex; justify-content:space-between; font-weight:800; font-size:12.5px; letter-spacing:.8px; text-transform:uppercase; color:var(--soft); padding:0 4px; }
+
+/* ===== fases ===== */
+.phase{ border:1.5px solid var(--line); border-bottom-width:5px; border-radius:18px; padding:16px 18px; background:#fff; display:flex; flex-direction:column; gap:8px; }
+.phase .ph{ display:flex; align-items:center; gap:10px; }
+.phase .pn{ width:32px; height:32px; border-radius:10px; color:#fff; font-weight:900; font-size:16px; display:grid; place-items:center; flex:none; }
+.phase .pt{ font-weight:900; font-size:17px; line-height:1.15; letter-spacing:-.2px; }
+.phase .lb{ font-size:11px; font-weight:900; letter-spacing:.9px; text-transform:uppercase; color:var(--soft); margin-top:2px; }
+.phase .tx{ font-size:15.5px; font-weight:600; color:var(--ink); line-height:1.35; }
+
+/* ===== mensagem-modelo ===== */
+.msg{ border:2px solid var(--cyan); border-radius:22px; background:linear-gradient(180deg,#fff,#F5FCFD); box-shadow:0 8px 0 rgba(14,154,170,.12); overflow:hidden; }
+.msg .mh{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; background:#E3F6F8; border-bottom:1.5px solid #C5E9ED; }
+.msg .mh b{ font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--cyan-dk); }
+.msg .mh span{ font-size:12px; font-weight:800; color:var(--cyan-dk); }
+.msg .mb{ padding:14px 22px 18px; display:flex; flex-direction:column; gap:14px; }
+.seg{ display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:start; padding-left:12px; border-left:4px solid var(--cyan); }
+.seg .sl{ font-size:12px; font-weight:900; letter-spacing:.7px; text-transform:uppercase; color:var(--cyan-dk); padding-top:2px; }
+.seg .sx{ font-size:16px; font-weight:600; line-height:1.4; }
+.seg:nth-child(2){ border-color:var(--amber); } .seg:nth-child(2) .sl{ color:var(--amber-dk); }
+.seg:nth-child(3){ border-color:var(--indigo); } .seg:nth-child(3) .sl{ color:var(--indigo-dk); }
+.seg:nth-child(4){ border-color:var(--green); } .seg:nth-child(4) .sl{ color:var(--green-dk); }
+.msglayout{ display:grid; grid-template-columns:300px 1fr; gap:22px; align-items:start; }
+.bigstat{ border-radius:20px; padding:22px 24px; color:#fff; background:linear-gradient(135deg,var(--cyan),#13B0A6); }
+.bigstat .num{ font-family:'Space Grotesk',sans-serif; font-size:56px; font-weight:700; line-height:1; letter-spacing:-1.5px; }
+.bigstat .lbl{ font-size:14.5px; font-weight:700; margin-top:8px; line-height:1.3; }
+.minilist{ list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:7px; }
+.minilist li{ font-size:14px; font-weight:700; color:var(--ink); background:var(--paper2); border:1px solid var(--line); border-radius:10px; padding:7px 12px; }
+
+/* ===== EAP ===== */
+.eap .card h3{ display:flex; align-items:center; gap:9px; }
+.eap .card h3 .no{ width:26px; height:26px; border-radius:8px; background:var(--violet); color:#fff; font-size:13px; font-weight:900; display:grid; place-items:center; flex:none; }
+.eap .card .tk{ margin-top:8px; display:flex; flex-wrap:wrap; gap:5px; }
+.eap .card .tk span{ font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:7px; background:var(--paper2); border:1px solid var(--line); color:var(--muted); }
+
+/* ===== tabela simples ===== */
+.tbl{ width:100%; border-collapse:separate; border-spacing:0 8px; }
+.tbl th{ text-align:left; font-size:11.5px; font-weight:900; letter-spacing:.9px; text-transform:uppercase; color:var(--soft); padding:0 14px 2px; }
+.tbl td{ background:#fff; border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); padding:11px 14px; font-size:15px; font-weight:600; }
+.tbl td:first-child{ border-left:1.5px solid var(--line); border-radius:12px 0 0 12px; font-weight:800; }
+.tbl td:last-child{ border-right:1.5px solid var(--line); border-radius:0 12px 12px 0; text-align:right; }
+.tbl td .big{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; }
+
+/* ===== blocos (cor do eyebrow) ===== */
+.blk-prob .eyebrow, .blk-prob .eyebrow .dot{ background-color:transparent; }
+.blk-prob .eyebrow .dot{ background:var(--indigo); }
+.blk-plan .eyebrow{ color:var(--cyan-dk); } .blk-plan .eyebrow .dot{ background:var(--cyan); }
+.blk-plan strong{ color:var(--cyan-dk); }
+.blk-plan .tl .when{ color:var(--cyan-dk); } .blk-plan .tl .what::before{ border-color:var(--cyan); }
+.blk-gest .eyebrow{ color:var(--violet-dk); } .blk-gest .eyebrow .dot{ background:var(--violet); }
+.blk-gest strong{ color:var(--violet-dk); }
+.blk-end .eyebrow{ color:var(--green-dk); } .blk-end .eyebrow .dot{ background:var(--green); }
+.blk-end strong{ color:var(--green-dk); }
+
+/* ===== reveal por passos ===== */
+.step{ opacity:0; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
+.step.show{ opacity:1; transform:none; pointer-events:auto; }
+
+/* ===== sumário ===== */
+.toc-toggle{ position:absolute; top:13px; right:0; z-index:60; display:none; }
+.toc-panel{ position:absolute; inset:0; z-index:70; background:rgba(15,12,30,.55); backdrop-filter:blur(3px); display:none; align-items:stretch; }
+.toc-panel.open{ display:flex; }
+.toc-inner{ width:430px; max-width:80%; background:#fff; height:100%; padding:30px 24px; overflow:auto; box-shadow:8px 0 40px rgba(0,0,0,.3); }
+.toc-head{ font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; letter-spacing:-.5px; margin-bottom:16px; }
+#toc-list{ list-style:none; }
+.toc-item{ display:flex; gap:12px; align-items:center; padding:9px 12px; border-radius:11px; cursor:pointer; font-weight:700; font-size:15px; color:var(--ink); }
+.toc-item:hover{ background:var(--paper2); }
+.toc-item.current{ background:#EEEBFF; color:var(--indigo-dk); }
+.toc-num{ font-weight:900; font-size:12px; color:var(--soft); font-variant-numeric:tabular-nums; width:22px; }
+.toc-item.current .toc-num{ color:var(--indigo); }
+
+/* ===== notas do apresentador ===== */
+.notes-bar{ position:absolute; left:0; right:0; bottom:78px; z-index:45; background:#15131F; color:#EDE9FB;
+  padding:12px 30px; font-size:14px; line-height:1.5; font-weight:500; display:none; border-top:2px solid var(--violet); max-height:300px; overflow:auto; }
+.notes-bar.show{ display:block; }
+.notes-bar b{ color:#C4B5FD; }
+.notes-bar ul{ list-style:none; display:flex; flex-direction:column; gap:7px; margin-top:6px; }
+.notes-bar li{ position:relative; padding-left:18px; font-size:16px; line-height:1.4; font-weight:600; }
+.notes-bar li::before{ content:''; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:50%; background:var(--violet); }
+.notes-bar li.cue{ color:#FFD58A; } .notes-bar li.cue::before{ background:#FFB020; }
+</style>
+</head>
+<body>
+<div id="pres">
+<div id="viewport">
+<div id="scaler">
+
+  <!-- CHROME -->
+  <div class="chrome">
+    <span class="brand"><span class="mk"></span> FDIA · Comunicação de Crise</span>
+    <div class="ob-bar"><div class="ob-fill" id="ob-fill"></div></div>
+    <span class="speaker" id="speaker"></span>
+    <span class="ob-counter" id="counter">1 / 15</span>
+  </div>
+
+  <!-- 01 — CAPA -->
+  <section class="slide cover" data-title="Abertura" data-pontos="Cumprimentar: professor e colegas|Somos a equipe do projeto sobre FDIA em Smart Grids|Nosso produto: um plano de comunicação de crise" data-cta="COMEÇAR" data-who="Andrey" data-time="0:15"
+    data-notes="Bom dia, professor e colegas. Somos a equipe que desenvolveu um plano de comunicação de crise e gestão de stakeholders para ataques de injeção de dados falsos em redes elétricas inteligentes.">
+    <div class="cover-wrap">
+      <div class="cover-l">
+        <div class="cover-tag">Gerência de Projetos · Sistemas de Informação</div>
+        <h1>Comunicação de crise contra FDIA em Smart Grids</h1>
+        <p class="cover-hook">Quando os dados da rede elétrica mentem, o que a distribuidora diz — e a quem?</p>
+        <div class="cover-meta">Plano de comunicação de crise e gestão de stakeholders<br>IFAL · Campus Maceió · 27/11/2026</div>
+      </div>
+      <div class="cover-r">
+        <div class="who">Integrantes</div>
+        <div class="team">
+          <div class="member"><span class="ava" style="background:linear-gradient(135deg,#5B5BD6,#4444AE)">AA</span><span class="nm">Andrey Joshua Guerreiro Araújo</span></div>
+          <div class="member"><span class="ava" style="background:linear-gradient(135deg,#0E9AAa,#0B7A86)">CF</span><span class="nm">Carlos Henrique Roque Ferreira</span></div>
+          <div class="member"><span class="ava" style="background:linear-gradient(135deg,#E08600,#B96E00)">MO</span><span class="nm">Maryane Santos de Oliveira</span></div>
+          <div class="member"><span class="ava" style="background:linear-gradient(135deg,#23A55A,#1B8447)">TP</span><span class="nm">Thomas Gabriel Martins Pinheiro</span></div>
+        </div>
+        <div class="prof">Disciplina: Gerência de Projetos<br>Professor: Wellington Pereira</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — PROBLEMA -->
+  <section class="slide blk-prob" data-title="O problema" data-pontos="Smart grids decidem com dados de sensores|FDIA = alguém altera esses dados de propósito|A pesquisa foca em detectar; resposta é pouco tratada (Caleb, 2026)|A distribuidora precisa decidir o que dizer sem saber a causa|Sem plano: mensagem atrasada, contraditória ou prematura|Essa é a lacuna do nosso projeto" data-who="Andrey" data-time="1:00"
+    data-notes="Redes elétricas inteligentes dependem de dados de sensores e medidores para decidir. Num ataque de injeção de dados falsos, o FDIA, alguém altera essas medições de propósito, e a operação passa a decidir em cima de informação errada. A revisão de Caleb e colegas, de 2026, mostra que a maior parte da pesquisa trata de detecção, e que resposta e recuperação são pouco desenvolvidas. Na prática, quando a distribuidora percebe o problema, ela precisa decidir rápido o que dizer ao regulador, às equipes, aos consumidores e à imprensa, ainda sem saber a causa. Sem um plano, o risco é mensagem atrasada, contraditória ou prematura, e isso agrava o incidente. É essa lacuna que o nosso projeto trata.">
+    <div class="stage">
+      <span class="eyebrow"><span class="dot"></span> Problema</span>
+      <h1 class="title">Detectar não basta: falta saber comunicar</h1>
+      <ul class="topics">
+        <li><span class="mk">📡</span> <span><strong>FDIA:</strong> manipulação maliciosa de medições e dados usados na operação da rede.</span></li>
+        <li><span class="mk">🔎</span> <span>A pesquisa se concentra em <strong>detectar</strong>; resposta e recuperação são pouco desenvolvidas (Caleb et al., 2026).</span></li>
+        <li><span class="mk">🗣️</span> <span>Falta um plano: <strong>quem comunica o quê, a quem, quando e com que nível de certeza</strong>.</span></li>
+      </ul>
+      <div class="path">
+        <span class="p">📡 Dado falso</span><span class="arr">→</span>
+        <span class="p">⚙️ Decisão errada</span><span class="arr">→</span>
+        <span class="p">📣 Comunicação desordenada</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — OBJETIVO E ESCOPO -->
+  <section class="slide blk-prob" data-title="Objetivo e escopo" data-pontos="Objetivo: plano de comunicação e gestão de stakeholders, empresa fictícia|Produto gerencial, não técnico|Ficou de fora de propósito: detecção, resposta técnica, dados reais, jurídico" data-who="Andrey" data-time="0:45"
+    data-notes="O objetivo foi elaborar esse plano para uma distribuidora de energia fictícia, definindo stakeholders, fases, porta-vozes, canais, fluxo de aprovação e mensagens-modelo. O enunciado não exige implementar detecção, então deixamos isso de fora de propósito, assim como a resposta técnica, os dados reais e os aspectos jurídicos detalhados. O nosso produto é gerencial: um plano de comunicação que não substitui o trabalho técnico de investigação e recuperação.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Objetivo e escopo</span>
+      <h2 class="title">O que o projeto entrega</h2>
+      <p class="subtitle"><strong>Objetivo:</strong> elaborar um plano de comunicação de crise e gestão de stakeholders para incidentes de FDIA em uma distribuidora de energia fictícia.</p>
+      <div class="cols" style="margin-top:10px">
+        <div class="col good">
+          <div class="ch">✅ Dentro do escopo</div>
+          <ul>
+            <li>Cenário-base fictício de FDIA</li>
+            <li>Registro e matriz de stakeholders</li>
+            <li>Plano de comunicação em 4 fases</li>
+            <li>Porta-vozes, canais e fluxo de aprovação</li>
+            <li>Mensagens-modelo</li>
+          </ul>
+        </div>
+        <div class="col warn">
+          <div class="ch">🚫 Fora do escopo</div>
+          <ul>
+            <li>Detecção técnica de FDIA</li>
+            <li>Resposta técnica (isolamento de rede, forense)</li>
+            <li>Dados reais de empresas</li>
+            <li>Aspectos jurídicos detalhados</li>
+            <li>Simulado de mesa (retirado durante a execução)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — ARTIGOS -->
+  <section class="slide blk-prob" data-title="Artigos e decisões" data-pontos="Usamos 3 artigos + 1 de apoio|Caleb: ação apressada gera apagão em cascata → mensagens sem causa nem prazo antes da confirmação|Oliveira: confiança e controle → aprovação por fase + mensagens pré-aprovadas|Ghamarimajd: stakeholders geram risco → 1 risco por stakeholder, ciclos semanais|Hytönen: comunicação oportuna, aberta e empática|Total: 12 decisões rastreadas" data-who="Carlos" data-time="1:30"
+    data-notes="Usamos os três artigos exigidos, mais um de apoio, e cada um sustentou decisões concretas. O artigo de Caleb mostra que ações corretivas apressadas podem causar apagões em cascata e que falsos positivos desestabilizam operadores. Por isso as mensagens não afirmam causa nem prazo antes da confirmação, e alertas não confirmados ficam na comunicação interna. O artigo de Oliveira liga o engajamento dos stakeholders à governança por confiança. Por isso começamos pela identificação dos stakeholders, e o fluxo de aprovação combina controle, com a aprovação por fase, e confiança, com mensagens pré-aprovadas para agir rápido. O de Ghamarimajd mostra que os stakeholders são fonte de risco e que os riscos têm interdependências, e daí vêm o risco de comunicação por stakeholder e o planejamento em ciclos semanais. O de Hytönen, de apoio, orienta uma comunicação oportuna, aberta e empática. Ao todo, são 12 decisões rastreadas na matriz de rastreabilidade do relatório.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Fundamentação científica</span>
+      <h2 class="title">Os artigos e as decisões que sustentaram</h2>
+      <div class="grid c2" style="margin-top:6px">
+        <div class="card" style="border-bottom-color:var(--indigo)"><h3><small>Artigo 1 · FDIA</small>Caleb, Shao e Kaabouch (2026)</h3><p>Plano em <b>4 fases</b>. Mensagens não prometem causa nem prazo antes da confirmação técnica.</p></div>
+        <div class="card" style="border-bottom-color:var(--cyan)"><h3><small>Artigo 2 · Gestão de projetos</small>Oliveira, Fernandes e Pardini (2023)</h3><p>Stakeholders como ponto de partida. Aprovação (<b>controle</b>) + mensagens pré-aprovadas (<b>confiança</b>).</p></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><small>Artigo 3 · Metodologia</small>Ghamarimajd et al. (2025)</h3><p>Um risco de comunicação por stakeholder, riscos <b>interdependentes</b> e ciclos semanais.</p></div>
+        <div class="card" style="border-bottom-color:var(--amber)"><h3><small>Artigo de apoio · Crise cibernética</small>Hytönen e Ruoslahti (2025)</h3><p>Mensagens com estrutura fixa: o que se sabe, o que não se sabe, o que se faz e a próxima atualização.</p></div>
+      </div>
+      <div class="note"><span class="b">Rastreabilidade</span> 12 decisões do projeto ligadas aos artigos na matriz de rastreabilidade científica (meta: 9 ou mais).</div>
+    </div>
+  </section>
+
+  <!-- 05 — CENÁRIO -->
+  <section class="slide blk-plan" data-title="O cenário" data-pontos="Distribuidora Energia Litoral, fictícia, Maceió, com hospitais|08h00 inconsistências → 08h20 interrupções → 09h00 suspeita → 10h30 FDIA confirmado|Ponto central: comunicar com informação incerta|Separar fato de hipótese" data-who="Carlos" data-time="1:00"
+    data-notes="Criamos a Distribuidora Energia Litoral, fictícia, que atende a região metropolitana de Maceió, incluindo hospitais. Às 8h, o Centro de Operações vê inconsistências no monitoramento. Às 8h20, chegam reclamações e as interrupções se confirmam. Às 9h, surge a suspeita de FDIA, e só às 10h30 há confirmação técnica, em parte dos dados. O ponto central do cenário é que a empresa precisa comunicar com informação incerta: distinguir o que é fato do que é hipótese, e não afirmar uma relação causal que ainda não existe.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Cenário-base</span>
+      <h2 class="title">Distribuidora Energia Litoral (fictícia)</h2>
+      <p class="subtitle">Região metropolitana de Maceió · residências, comércio, indústrias e serviços essenciais, como hospitais.</p>
+      <div class="tl" style="margin-top:8px">
+        <div class="row step"><div class="when">08h00</div><div class="what"><b>Inconsistências</b> no monitoramento <span class="know">origem desconhecida</span></div></div>
+        <div class="row step"><div class="when">08h20</div><div class="what"><b>Reclamações e interrupções</b> confirmadas <span class="know">relação com FDIA não confirmada</span></div></div>
+        <div class="row step"><div class="when">09h00</div><div class="what"><b>Suspeita técnica</b> de comprometimento dos dados <span class="know">FDIA em investigação</span></div></div>
+        <div class="row step"><div class="when">10h30</div><div class="what"><b>FDIA confirmado</b> em parte dos dados <span class="know">extensão ainda desconhecida</span></div></div>
+      </div>
+      <div class="note"><span class="b">Desafio</span> Comunicar com informação incerta: separar fato de hipótese.</div>
+    </div>
+  </section>
+
+  <!-- 06 — STAKEHOLDERS -->
+  <section class="slide blk-plan" data-title="Stakeholders e matriz" data-pontos="12 stakeholders: 6 internos e 6 externos|Registramos papel, necessidade e risco de comunicação|Gerenciar de perto: 6 (inclui regulador e imprensa)|Manter satisfeitos: operador do sistema e Defesa Civil|Mesmo quadrante ≠ mesma necessidade: hospitais têm contato direto e prioritário" data-who="Maryane" data-time="1:15"
+    data-notes="Identificamos 12 stakeholders, seis internos e seis externos, e para cada um registramos o papel, a necessidade de informação e o risco de comunicação. Classificamos todos por poder e interesse. Seis ficaram em gerenciar de perto, entre eles o regulador e a imprensa. O operador do sistema e a Defesa Civil ficaram em manter satisfeitos. Os consumidores e dois setores internos ficaram em manter informados. Um detalhe importante: estar no mesmo quadrante não significa mesma necessidade. Os hospitais, por exemplo, têm baixo poder formal, mas recebem contato telefônico direto e prioritário, porque a continuidade de serviços essenciais exige atenção diferenciada.">
+    <div class="stage top" style="gap:10px">
+      <span class="eyebrow"><span class="dot"></span> Stakeholders · 6 internos + 6 externos</span>
+      <h2 class="title" style="margin-bottom:2px">Matriz de poder × interesse</h2>
+      <div class="mx-wrap">
+        <div class="mx-y">Poder →</div>
+        <div class="mx-main">
+          <div class="mx">
+            <div class="qd sat"><div class="qh">Manter satisfeitos</div><div class="qs">Alto poder · baixo interesse</div>
+              <div class="chips"><span class="chip">Operador do sistema</span><span class="chip">Defesa Civil</span></div></div>
+            <div class="qd close"><div class="qh">Gerenciar de perto</div><div class="qs">Alto poder · alto interesse</div>
+              <div class="chips"><span class="chip">Centro de Operações</span><span class="chip">TI/OT e Segurança</span><span class="chip">Diretoria</span><span class="chip">Jurídico e Conformidade</span><span class="chip">Regulador</span><span class="chip">Imprensa</span></div></div>
+            <div class="qd mon"><div class="qh">Monitorar</div><div class="qs">Baixo poder · baixo interesse</div>
+              <div class="chips"><span class="chip" style="border-style:dashed;color:var(--soft)">Nenhum no cenário inicial</span></div></div>
+            <div class="qd inf"><div class="qh">Manter informados</div><div class="qs">Baixo poder · alto interesse</div>
+              <div class="chips"><span class="chip">Comunicação Social</span><span class="chip">Atendimento</span><span class="chip">Consumidores residenciais</span><span class="chip">Consumidores críticos (hospitais)</span></div></div>
+          </div>
+          <div class="mx-x"><span>Interesse baixo</span><span>Interesse alto →</span></div>
+        </div>
+      </div>
+      <div class="note"><span class="b">Atenção</span> Mesmo quadrante não significa mesma necessidade: hospitais recebem contato telefônico direto e prioritário.</div>
+    </div>
+  </section>
+
+  <!-- 07 — FASES -->
+  <section class="slide blk-plan" data-title="Fases e gatilhos" data-pontos="4 fases, cada uma com gatilho, objetivo e público|Fase 1: só interna · Fase 2: mobiliza e orienta consumidores|Fase 3: FDIA confirmado, comunicação ampla · Fase 4: normalização só após validação técnica|Definimos o que pode e o que não pode ser afirmado em cada fase|10 regras gerais; os horários são marcos, não prazos" data-who="Maryane" data-time="1:15"
+    data-notes="O plano tem quatro fases, cada uma com um gatilho, um objetivo e um público prioritário. Na fase 1, a comunicação é só interna. Na fase 2, mobilizamos os setores e já orientamos os consumidores sobre as interrupções confirmadas. Na fase 3, depois da confirmação do FDIA, a comunicação se amplia e é coordenada para todos os públicos. Na fase 4, acompanhamos a evolução até a normalização, e o comunicado de encerramento só sai depois da validação técnica. Para cada fase, definimos o que pode ser dito e o que não pode ser afirmado sem confirmação, por exemplo causa do incidente, extensão total ou prazo de recuperação. E temos 10 regras gerais, como distinguir fato de hipótese e comunicar as incertezas com clareza. Os horários do cenário são marcos da simulação, e não prazos obrigatórios para emitir comunicados.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Plano de comunicação · 4 fases</span>
+      <h2 class="title">Cada fase tem gatilho, objetivo e público</h2>
+      <div class="grid c4" style="margin-top:8px">
+        <div class="phase" style="border-bottom-color:var(--indigo)">
+          <div class="ph"><span class="pn" style="background:var(--indigo)">1</span><span class="pt">Detecção e alerta inicial</span></div>
+          <div class="lb">Gatilho</div><div class="tx">08h00 · inconsistências nos dados</div>
+          <div class="lb">Público</div><div class="tx">Centro de Operações e TI/OT</div>
+          <div class="lb">Comunicação</div><div class="tx">Só interna</div>
+        </div>
+        <div class="phase" style="border-bottom-color:var(--cyan)">
+          <div class="ph"><span class="pn" style="background:var(--cyan)">2</span><span class="pt">Avaliação e mobilização</span></div>
+          <div class="lb">Gatilho</div><div class="tx">08h20 e 09h00 · interrupções e suspeita de FDIA</div>
+          <div class="lb">Público</div><div class="tx">Setores internos e consumidores (M03, M04)</div>
+        </div>
+        <div class="phase" style="border-bottom-color:var(--violet)">
+          <div class="ph"><span class="pn" style="background:var(--violet)">3</span><span class="pt">Comunicação e resposta coordenada</span></div>
+          <div class="lb">Gatilho</div><div class="tx">10h30 · FDIA confirmado em parte dos dados</div>
+          <div class="lb">Público</div><div class="tx">Todos, incluindo regulador e imprensa</div>
+        </div>
+        <div class="phase" style="border-bottom-color:var(--green)">
+          <div class="ph"><span class="pn" style="background:var(--green)">4</span><span class="pt">Acompanhamento e normalização</span></div>
+          <div class="lb">Gatilho</div><div class="tx">Novas informações verificadas</div>
+          <div class="lb">Público</div><div class="tx">Todos os pertinentes</div>
+          <div class="lb">Encerramento</div><div class="tx">Só após validação técnica</div>
+        </div>
+      </div>
+      <div class="note"><span class="b">10 regras</span> Fato × hipótese · transparência sobre incertezas · prioridade aos públicos críticos. Horários = marcos do cenário, não prazos.</div>
+    </div>
+  </section>
+
+  <!-- 08 — PORTA-VOZES, CANAIS, FLUXO -->
+  <section class="slide blk-plan" data-title="Porta-vozes, canais e fluxo" data-pontos="Fases 1 e 2: Centro de Operações lidera, com TI/OT|Fases 3 e 4: Comunicação Social coordena; Diretoria aprova|Canal principal e alternativo para cada stakeholder|Fluxo de 7 etapas: levantamento, técnica, elaboração, jurídica, aprovação, divulgação, registro|Isso evita mensagens contraditórias" data-who="Maryane" data-time="1:00"
+    data-notes="Definimos quem fala em cada fase: nas duas primeiras, o Centro de Operações lidera a comunicação interna, com apoio da TI/OT e Segurança. Nas fases 3 e 4, a Comunicação Social assume a coordenação, e a Diretoria aprova os comunicados mais relevantes. Cada stakeholder tem um canal principal e um alternativo, para o caso de indisponibilidade. E nenhuma mensagem sai sem passar por um fluxo de sete etapas: levantamento das informações, validação técnica, elaboração da mensagem, validação jurídica e regulatória, aprovação institucional, divulgação e registro. Esse fluxo é o que evita mensagens contraditórias.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Governança da comunicação</span>
+      <h2 class="title">Quem fala, por onde e com qual aprovação</h2>
+      <div class="grid c2" style="margin-top:6px">
+        <div class="card" style="border-bottom-color:var(--cyan)"><span class="ico">🎙️</span><h3>Porta-vozes por fase</h3><p><b>Fases 1 e 2:</b> Centro de Operações, com apoio de TI/OT. <b>Fases 3 e 4:</b> Comunicação Social coordena; a Diretoria aprova os comunicados de maior relevância.</p></div>
+        <div class="card" style="border-bottom-color:var(--indigo)"><span class="ico">📲</span><h3>Canal principal e alternativo</h3><p>Todo stakeholder tem os dois. Ex.: consumidores → site e central telefônica; hospitais → contato telefônico direto e e-mail.</p></div>
+      </div>
+      <div class="note" style="margin-top:6px"><span class="b">Fluxo de aprovação</span> Nenhuma mensagem sai sem passar pelas 7 etapas</div>
+      <div class="flow">
+        <div class="fs"><div class="n">1</div><div class="t">Levantamento</div><div class="d">Operações e TI/OT</div></div>
+        <div class="fs"><div class="n">2</div><div class="t">Validação técnica</div><div class="d">Equipes responsáveis</div></div>
+        <div class="fs"><div class="n">3</div><div class="t">Elaboração</div><div class="d">Comunicação Social</div></div>
+        <div class="fs"><div class="n">4</div><div class="t">Validação jurídica</div><div class="d">Jurídico e Conformidade</div></div>
+        <div class="fs"><div class="n">5</div><div class="t">Aprovação</div><div class="d">Diretoria</div></div>
+        <div class="fs"><div class="n">6</div><div class="t">Divulgação</div><div class="d">Porta-voz autorizado</div></div>
+        <div class="fs"><div class="n">7</div><div class="t">Registro</div><div class="d">Conteúdo, horário, canal</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — MENSAGENS -->
+  <section class="slide blk-plan" data-title="Mensagens-modelo" data-pontos="13 mensagens (M01 a M13), todas as fases e públicos|Estrutura fixa: o que se sabe · o que não se sabe · o que fazemos · próxima atualização|Exemplo M06 (consumidores): admite o incidente, diz que a extensão é desconhecida, marca horário|Campos entre colchetes só com informação verificada|Base: Hytönen e Ruoslahti" data-who="Carlos" data-time="1:15"
+    data-notes="O plano tem 13 mensagens-modelo, de M01 a M13, para as quatro fases e para cada público: alerta interno, comunicado aos consumidores, aos hospitais, ao regulador, ao operador, à Defesa Civil, à imprensa, e os comunicados de acompanhamento e de normalização. Todas seguem a mesma estrutura: o que se sabe, o que não se sabe, o que está sendo feito e quando haverá nova atualização. Aqui vemos a M06, para os consumidores: ela admite o incidente, diz que a extensão ainda é desconhecida e marca o próximo horário. Os campos entre colchetes só são preenchidos com informação verificada. As mensagens foram escritas seguindo os princípios de Hytönen e Ruoslahti: comunicação oportuna, aberta, empática, com responsabilidade.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Biblioteca de mensagens</span>
+      <h2 class="title">13 mensagens-modelo, uma estrutura fixa</h2>
+      <div class="msglayout" style="margin-top:8px">
+        <div>
+          <div class="bigstat"><div class="num">M01–M13</div><div class="lbl">nas 4 fases, por stakeholder</div></div>
+          <ul class="minilist">
+            <li>🏢 Alertas internos</li>
+            <li>🏠 Consumidores e hospitais</li>
+            <li>🏛️ Regulador, operador, Defesa Civil</li>
+            <li>📰 Imprensa e encerramento</li>
+          </ul>
+        </div>
+        <div class="msg">
+          <div class="mh"><b>M06 · Atualização aos consumidores</b><span>Fase 3 · site institucional</span></div>
+          <div class="mb">
+            <div class="seg"><div class="sl">O que se sabe</div><div class="sx">Identificamos um incidente de segurança cibernética que afetou parte das informações usadas no monitoramento da rede elétrica.</div></div>
+            <div class="seg"><div class="sl">O que não se sabe</div><div class="sx">Ainda não foi determinada a extensão completa do incidente nem sua relação com todas as ocorrências.</div></div>
+            <div class="seg"><div class="sl">O que está sendo feito</div><div class="sx">As equipes continuam avaliando a situação e acompanhando as interrupções registradas.</div></div>
+            <div class="seg"><div class="sl">Próxima atualização</div><div class="sx">Às [horário definido], pelos canais oficiais da distribuidora.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — GESTÃO -->
+  <section class="slide blk-gest" data-title="Gestão do projeto" data-pontos="EAP: 6 pacotes e 19 tarefas (T01 a T19), 2 ciclos semanais|RACI: um responsável pela aprovação por atividade|10 riscos; o maior: prazo curto, R06 (nível 16)|Riscos interdependentes: prazo agrava participação e mudança de requisito" data-who="Thomas" data-time="1:00"
+    data-notes="Gerenciamos o projeto com uma EAP de seis pacotes de trabalho, que desdobra em 19 tarefas, de T01 a T19, distribuídas em dois ciclos semanais alinhados às auditorias. Cada atividade tem um responsável pela aprovação na matriz RACI. Identificamos 10 riscos, avaliados por probabilidade e impacto, e o maior deles era o prazo curto de 14 dias, o R06, nível 16. Seguindo Ghamarimajd, registramos também as interdependências: o prazo curto agrava a participação desigual e a mudança de requisito, por exemplo.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Gestão do projeto</span>
+      <h2 class="title">EAP com 6 pacotes e 19 tarefas</h2>
+      <div class="grid c3 eap" style="margin-top:6px">
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">1</span>Gerenciamento</h3><div class="tk"><span>T01</span><span>T02</span><span>T04</span><span>T06</span><span>T07</span><span>T10</span><span>T14</span></div></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">2</span>Fundamentação científica</h3><div class="tk"><span>T03</span><span>T05</span></div></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">3</span>Análise de stakeholders</h3><div class="tk"><span>T08</span><span>T09</span></div></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">4</span>Plano de comunicação</h3><div class="tk"><span>T11</span><span>T12</span><span>T13</span></div></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">5</span>Validação</h3><div class="tk"><span>T15</span><span>T16</span></div></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">6</span>Entrega final</h3><div class="tk"><span>T17</span><span>T18</span><span>T19</span></div></div>
+      </div>
+      <div class="grid c3" style="margin-top:4px">
+        <div class="stat a"><div class="num">2</div><div class="lbl">ciclos semanais, com auditorias em 13/11 e 20/11</div></div>
+        <div class="stat b"><div class="num">RACI</div><div class="lbl">um responsável pela aprovação por atividade</div></div>
+        <div class="stat c"><div class="num">10</div><div class="lbl">riscos; o maior: prazo curto (R06, nível 16)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 — EXECUÇÃO -->
+  <section class="slide blk-gest" data-title="Planejado × realizado" data-pontos="R06 se materializou: atrasos; intensificamos as tarefas|Simulado de mesa retirado (T15, T16, I8): não era exigido e não coube no prazo|Por isso o plano é proposta, não validada empiricamente|T14: crise de 20/11 não foi apresentada → não aplicável|Demais riscos sob controle, exceto a ferramenta" data-who="Thomas" data-time="1:15"
+    data-notes="Aqui comparamos o planejado com o realizado. O risco que mais nos afetou foi o R06: o prazo curto se materializou e houve atrasos, que tratamos intensificando as tarefas pendentes. Por causa disso, registramos uma mudança de escopo: o simulado de mesa, que tínhamos previsto para validar o plano, foi retirado, junto com os ajustes que dependiam dele e o indicador I8. O simulado não era exigido pelo enunciado, e o prazo não permitiria executá-lo com qualidade. A consequência é que apresentamos o plano como uma proposta ainda não validada empiricamente, e isso aparece nas limitações. A tarefa T14, a resposta à crise de 20/11, ficou como não aplicável, porque a crise não foi apresentada às equipes. Os demais riscos ficaram sob controle, com exceção do uso da ferramenta, que veremos agora.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Relatório de execução</span>
+      <h2 class="title">Planejado × realizado</h2>
+      <div class="crit" style="margin-top:6px">
+        <div class="item" style="border-left-color:var(--red)"><div class="q">⏱️ R06 · Prazo curto <span class="pill no">Materializou</span></div><div class="d">Houve atrasos; a equipe intensificou as tarefas pendentes para recuperar o cronograma.</div></div>
+        <div class="item" style="border-left-color:var(--amber)"><div class="q">✂️ MUD-01 · Simulado de mesa <span class="pill hot">Retirado</span></div><div class="d">Saem T15, T16 e o indicador I8. Não era exigido e o prazo não permitia executá-lo com qualidade.</div></div>
+        <div class="item" style="border-left-color:var(--soft)"><div class="q">🎲 T14 · Crise de 20/11 <span class="pill">Não aplicável</span></div><div class="d">A crise simulada não foi apresentada às equipes; o risco R07 não ocorreu.</div></div>
+        <div class="item" style="border-left-color:var(--amber)"><div class="q">🧰 R03 · Ferramenta <span class="pill hot">Parcial</span></div><div class="d">O Trello organizou tarefas e responsáveis, mas as datas de conclusão não foram registradas de forma sistemática.</div></div>
+      </div>
+      <div class="casebox" style="margin-top:6px; padding:16px 24px; border-color:var(--violet); box-shadow:0 8px 0 rgba(147,51,234,.12)">
+        <div class="kicker" style="color:var(--violet-dk)">Consequência</div>
+        <p style="margin-top:4px">O plano é apresentado como <strong>proposta ainda não validada empiricamente</strong>; a validação fica como recomendação.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 — TRELLO -->
+  <section class="slide blk-gest" data-title="Ferramenta colaborativa" data-pontos="Trello organizou atividades e responsáveis; o professor tem acesso|Faltou registrar datas de conclusão e contribuições|Por isso o I1 não é verificável e o R03 ficou parcial|DEMONSTRAÇÃO (30 s): abrir o quadro → listas e cartões → um cartão com histórico" data-who="Thomas" data-time="0:45"
+    data-notes="Usamos o Trello para organizar as atividades e os responsáveis, e o professor tem acesso ao quadro. Vamos mostrar o quadro agora. Reconhecemos com transparência que o registro das datas de conclusão e das contribuições individuais não foi mantido de forma sistemática. Por isso o indicador de prazo, o I1, não é verificável, e classificamos o risco R03, ferramenta desatualizada, como parcialmente controlado. DEMONSTRAÇÃO (30 s): abrir o quadro, mostrar listas e cartões com responsáveis e abrir um cartão com o histórico de atividades.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Ferramenta colaborativa</span>
+      <h2 class="title">Trello: o que funcionou e o que faltou</h2>
+      <div class="cols big" style="margin-top:8px">
+        <div class="col good">
+          <div class="ch">✅ O que funcionou</div>
+          <ul>
+            <li>Atividades organizadas em listas e cartões</li>
+            <li>Responsáveis definidos por tarefa</li>
+            <li>Acesso concedido ao professor</li>
+          </ul>
+        </div>
+        <div class="col warn">
+          <div class="ch">⚠️ O que faltou</div>
+          <ul>
+            <li>Registro sistemático das datas de conclusão</li>
+            <li>Registro das contribuições individuais</li>
+            <li>Por isso o I1 (tarefas no prazo) não é verificável</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><span class="b">Demonstração ao vivo</span> <a href="https://trello.com/b/R9WlfAEQ/fdia-gestao-de-projetos-ifal" target="_blank" rel="noopener">trello.com/b/R9WlfAEQ/fdia-gestao-de-projetos-ifal</a></div>
+    </div>
+  </section>
+
+  <!-- 13 — RESULTADOS -->
+  <section class="slide blk-gest" data-title="Resultados e indicadores" data-pontos="Metas de produto atingidas: 12 decisões (meta 9), 12 de 12 stakeholders, 4 de 4 fases, 10 de 10 riscos revisados|Participação: 4 de 4|Sem resultado: I1 (prazo) e I3 (a auditoria final é hoje)" data-who="Thomas" data-time="0:45"
+    data-notes="Nos indicadores de produto, atingimos todas as metas: 12 decisões rastreadas, contra a meta de 9; os 12 stakeholders com estratégia e canal; as 4 fases completas; e os 10 riscos revisados. A participação dos quatro integrantes também foi atingida. Dois indicadores ficaram sem resultado: o de prazo, que já explicamos, e o de não conformidades, que depende da auditoria final, que acontece hoje, nesta apresentação.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Resultados</span>
+      <h2 class="title">Indicadores: o produto atingiu as metas</h2>
+      <div class="stats" style="margin-top:6px">
+        <div class="stat a"><div class="meta">I4 · decisões rastreadas</div><div class="num">12</div><div class="lbl">meta: 9 ou mais</div></div>
+        <div class="stat b"><div class="meta">I5 · stakeholders com estratégia e canal</div><div class="num">12 de 12</div><div class="lbl">meta: 100%</div></div>
+        <div class="stat c"><div class="meta">I6 · fases completas</div><div class="num">4 de 4</div><div class="lbl">gatilho, porta-voz e mensagem-modelo</div></div>
+      </div>
+      <div class="grid c3" style="margin-top:6px">
+        <div class="card" style="border-bottom-color:var(--green)"><h3><small>I7 · riscos revisados</small>10 de 10 <span class="pill ok">Atingido</span></h3></div>
+        <div class="card" style="border-bottom-color:var(--green)"><h3><small>I2 · participação</small>4 de 4 <span class="pill ok">Atingido</span></h3></div>
+        <div class="card" style="border-bottom-color:var(--amber)"><h3><small>Sem resultado</small>I1 e I3 <span class="pill hot">Pendentes</span></h3><p>I1: datas não registradas. I3: auditoria final é hoje.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 — LIMITAÇÕES E RECOMENDAÇÕES -->
+  <section class="slide blk-end" data-title="Limitações e recomendações" data-pontos="Limitações: não validado, cenário único, sem meta de tempo|Próximos passos: simulado de mesa + meta de tempo|Validar com especialistas|Reavaliar o poder da Comunicação Social (baixo, mas é porta-voz nas fases 3 e 4)" data-who="Andrey" data-time="1:00"
+    data-notes="As principais limitações são claras. O plano não foi validado em simulado nem avaliado por especialistas, o cenário é único e fictício, e não definimos uma meta de tempo para a primeira comunicação. Como recomendações, o próximo passo natural é realizar o simulado de mesa, cronometrar a primeira comunicação e definir essa meta, além de validar o plano com especialistas do setor elétrico, de segurança e da área jurídica. Também recomendamos reavaliar o poder atribuído à Comunicação Social na matriz: classificamos como baixo, mas ela coordena a comunicação institucional nas fases 3 e 4 e é a principal porta-voz perante a imprensa.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Limitações e recomendações</span>
+      <h2 class="title">O que o plano ainda não prova</h2>
+      <div class="cols big" style="margin-top:8px">
+        <div class="col warn">
+          <div class="ch">⚠️ Limitações</div>
+          <ul>
+            <li>Plano não validado em simulado nem por especialistas</li>
+            <li>Cenário único e fictício</li>
+            <li>Sem meta de tempo para a primeira comunicação</li>
+            <li>Escopo sem a parte técnica e jurídica detalhada</li>
+          </ul>
+        </div>
+        <div class="col good">
+          <div class="ch">🚀 Recomendações</div>
+          <ul>
+            <li>Realizar o simulado de mesa e definir a meta de tempo</li>
+            <li>Validar com especialistas do setor elétrico, de segurança e jurídico</li>
+            <li>Reavaliar o poder da Comunicação Social na matriz</li>
+            <li>Aplicar o plano a outros cenários</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 — CONCLUSÃO -->
+  <section class="slide blk-end" data-title="Conclusão" data-pontos="Entregamos um plano completo, fundamentado e rastreado|Lição 1: prazo curto exige escopo mínimo|Lição 2: validação precisa de folga no cronograma|Lição 3: risco de terceiros precisa de plano alternativo|Agradecer e abrir para perguntas" data-cta="FIM" data-who="Andrey" data-time="0:45"
+    data-notes="Em resumo, entregamos um plano de comunicação de crise completo para incidentes de FDIA, com stakeholders, fases, porta-vozes, canais, fluxo de aprovação e mensagens-modelo, fundamentado nos artigos e rastreado até as decisões. Aprendemos três coisas: que um prazo curto exige escopo mínimo desde o início; que a validação precisa de folga reservada no cronograma, e foi o que não coube; e que riscos que dependem de terceiros, como a crise de 20/11, pedem um plano alternativo. Obrigado. Estamos à disposição para perguntas.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Conclusão</span>
+      <h2 class="title">Um plano completo e três lições</h2>
+      <div class="path" style="margin-top:4px">
+        <span class="p">👥 12 stakeholders</span><span class="arr">·</span>
+        <span class="p">🔁 4 fases</span><span class="arr">·</span>
+        <span class="p">✔️ fluxo de 7 etapas</span><span class="arr">·</span>
+        <span class="p">✉️ 13 mensagens</span>
+      </div>
+      <ul class="topics" style="margin-top:10px">
+        <li class="step"><span class="mk">⏳</span> <span><strong>Lição 1:</strong> prazo curto exige escopo mínimo desde o início.</span></li>
+        <li class="step"><span class="mk">🛟</span> <span><strong>Lição 2:</strong> etapas de validação precisam de folga reservada no cronograma.</span></li>
+        <li class="step"><span class="mk">🤝</span> <span><strong>Lição 3:</strong> riscos que dependem de terceiros precisam de plano alternativo.</span></li>
+      </ul>
+      <div class="note"><span class="b">Obrigado</span> Estamos à disposição para perguntas.</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="ob-cta" id="ob-cta-wrap">
+    <span class="foot-hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>T</kbd> sumário · <kbd>N</kbd> fala · <kbd>P</kbd> apresentador · <kbd>F</kbd> tela cheia</span>
+    <div class="foot-actions">
+      <button class="foot-back" id="ob-back">‹ Voltar</button>
+      <button class="duo-btn" id="ob-cta">Continuar</button>
+    </div>
+  </div>
+
+  <!-- notas do apresentador -->
+  <div class="notes-bar" id="notes-bar"></div>
+
+  <!-- sumário -->
+  <button class="foot-back toc-toggle" id="toc-toggle">☰ Sumário</button>
+  <aside class="toc-panel" id="toc-panel">
+    <div class="toc-inner">
+      <div class="toc-head">Sumário</div>
+      <ol id="toc-list"></ol>
+    </div>
+  </aside>
+
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const scaler = document.getElementById('scaler');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter= document.getElementById('counter');
+  const fill   = document.getElementById('ob-fill');
+  const back   = document.getElementById('ob-back');
+  const cta     = document.getElementById('ob-cta');
+  const tocPanel= document.getElementById('toc-panel');
+  const tocList = document.getElementById('toc-list');
+  const notesBar= document.getElementById('notes-bar');
+  const speaker = document.getElementById('speaker');
+  const W=1280, H=720;
+  let index=0, step=0, notesOn=false;
+
+  const PEOPLE = {
+    'Andrey': {ini:'AA', bg:'linear-gradient(135deg,#5B5BD6,#4444AE)'},
+    'Carlos': {ini:'CF', bg:'linear-gradient(135deg,#0E9AAa,#0B7A86)'},
+    'Maryane':{ini:'MO', bg:'linear-gradient(135deg,#E08600,#B96E00)'},
+    'Thomas': {ini:'TP', bg:'linear-gradient(135deg,#23A55A,#1B8447)'}
+  };
+
+
+  /* ---------- fala em tópicos curtos ---------- */
+  function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function bulletsOf(txt){
+    if(!txt) return [];
+    return txt.split(/(?<=[.?!])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"0-9])/).map(x=>x.trim()).filter(Boolean);
+  }
+  function listHtml(b){
+    if(!b.length) return '<ul><li>—</li></ul>';
+    return '<ul>' + b.map(x=>'<li class="'+(/^DEMONSTRAÇÃO/.test(x)?'cue':'')+'">'+esc(x)+'</li>').join('') + '</ul>';
+  }
+  const pontosOf = sl => (sl.dataset.pontos||'').split('|').filter(Boolean);
+  let pFull=false;
+  const secOf = t => { const m=(t||'0:00').split(':'); return (+m[0])*60 + (+m[1]||0); };
+  const fmt = n => { n=Math.max(0,Math.round(n)); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0'); };
+
+  /* ---------- modo apresentador (janela separada) ---------- */
+  let pw=null, t0=Date.now(), tSlide=Date.now(), lastIndex=-1, tick=null;
+  const PCSS = `
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#12101C;color:#EDE9FB;font-family:Inter,-apple-system,'Segoe UI',sans-serif;height:100vh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:16px;padding:14px 26px;background:#1B1830;border-bottom:2px solid #9333EA}
+  .sp{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .sp .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900}
+  .num{font-weight:900;font-size:18px;color:#C4B5FD;font-variant-numeric:tabular-nums}
+  .ttl{flex:1;font-weight:800;font-size:20px;color:#fff}
+  .timers{display:flex;gap:18px;align-items:center}
+  .tm{text-align:right}.tm small{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9C93C9;font-weight:800}
+  .tm b{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+  .tm.over b{color:#FF6B6B}
+  main{flex:1;overflow:auto;padding:26px 34px}
+  main ul{list-style:none;display:flex;flex-direction:column;gap:24px}
+  main.full ul{gap:14px}
+  main li{position:relative;padding-left:34px;font-size:clamp(24px,min(3.4vw,4.9vh),64px);line-height:1.28;font-weight:600;color:#fff}
+  main.full li{font-size:clamp(18px,min(2.2vw,3.3vh),38px);line-height:1.4}
+  main li::before{content:'';position:absolute;left:0;top:17px;width:13px;height:13px;border-radius:50%;background:#9333EA}
+  main li.cue{color:#FFD58A}main li.cue::before{background:#FFB020}
+  footer{display:flex;align-items:center;gap:14px;padding:12px 26px;background:#1B1830;border-top:1px solid #2D2950}
+  .next{flex:1;font-size:16px;color:#C6BEEF;font-weight:700}.next b{color:#fff}
+  button{font-family:inherit;font-weight:800;font-size:15px;border:none;border-radius:12px;padding:12px 22px;cursor:pointer;background:#5B5BD6;color:#fff;box-shadow:0 3px 0 #4444AE}
+  button.sec{background:#2D2950;box-shadow:0 3px 0 #1E1B38;color:#DAD5F5}
+  button:active{transform:translateY(2px)}
+  .hint{font-size:12px;color:#8E86BD;font-weight:600}
+  `;
+  function openPresenter(){
+    if(pw && !pw.closed){ pw.focus(); return; }
+    pw = window.open('', 'fdia_presenter_'+Date.now(), 'width=1000,height=700');
+    if(!pw){ alert('O navegador bloqueou a janela. Permita pop-ups para este site e aperte P de novo.'); return; }
+    pw.document.open();
+    pw.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Apresentador</title><style>'+PCSS+'</style></head><body>'+
+      '<header><span class="sp" id="p-who"></span><span class="num" id="p-num"></span><span class="ttl" id="p-ttl"></span>'+
+      '<div class="timers"><div class="tm" id="p-tslide"><small>Este slide</small><b>0:00</b></div><div class="tm"><small>Total</small><b id="p-ttot">0:00</b></div></div></header>'+
+      '<main id="p-main"></main>'+
+      '<footer><button class="sec" id="p-prev">‹ Voltar</button><button id="p-next">Avançar ›</button><span class="next" id="p-nextt"></span>'+
+      '<button class="sec" id="p-full">Ver fala completa</button><button class="sec" id="p-reset">Zerar tempo</button><span class="hint">← →</span></footer></body></html>');
+    pw.document.close();
+    const d = pw.document;
+    d.getElementById('p-prev').addEventListener('click', ()=>prev());
+    d.getElementById('p-next').addEventListener('click', ()=>next());
+    d.getElementById('p-full').addEventListener('click', ()=>{ pFull=!pFull; updatePresenter(); });
+    d.getElementById('p-reset').addEventListener('click', ()=>{ t0=Date.now(); tSlide=Date.now(); updatePresenter(); });
+    pw.addEventListener('keydown', e=>{
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); next(); }
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); prev(); }
+    });
+    t0=Date.now(); tSlide=Date.now(); lastIndex=-1;
+    clearInterval(tick); tick=setInterval(updateTimers, 500);
+    updatePresenter();
+  }
+  function updatePresenter(){
+    if(!pw || pw.closed) return;
+    try{ pw.document; }catch(e){ pw=null; return; }
+    const d=pw.document, sl=slides[index], p=PEOPLE[sl.dataset.who];
+    if(lastIndex!==index){ tSlide=Date.now(); lastIndex=index; }
+    d.getElementById('p-who').innerHTML = p ? '<span class="av" style="background:'+p.bg+'">'+p.ini+'</span>'+sl.dataset.who : '';
+    d.getElementById('p-num').textContent = (index+1)+' / '+slides.length;
+    d.getElementById('p-ttl').textContent = sl.dataset.title || '';
+    const mainEl=d.getElementById('p-main'); mainEl.className = pFull?'full':''; mainEl.innerHTML = pFull ? listHtml(bulletsOf(sl.dataset.notes)) : listHtml(pontosOf(sl));
+    d.getElementById('p-full').textContent = pFull ? 'Ver pontos-guia' : 'Ver fala completa';
+    d.getElementById('p-main').scrollTop = 0;
+    const nx = slides[index+1];
+    d.getElementById('p-nextt').innerHTML = nx ? 'Próximo: <b>'+esc(nx.dataset.title||'')+'</b> ('+esc(nx.dataset.who||'')+')' : '<b>Último slide</b>';
+    updateTimers();
+  }
+  function updateTimers(){
+    if(!pw || pw.closed){ clearInterval(tick); return; }
+    try{ pw.document; }catch(e){ clearInterval(tick); pw=null; return; }
+    const d=pw.document, plan=secOf(slides[index].dataset.time), el=(Date.now()-tSlide)/1000;
+    const ts=d.getElementById('p-tslide');
+    ts.querySelector('b').textContent = fmt(el)+' / '+fmt(plan);
+    ts.classList.toggle('over', el>plan);
+    d.getElementById('p-ttot').textContent = fmt((Date.now()-t0)/1000);
+  }
+
+  function fit(){ const s=Math.min(window.innerWidth/W, window.innerHeight/H); scaler.style.transform='scale('+s+')'; }
+  window.addEventListener('resize', fit);
+
+  const stepsOf = i => Array.from(slides[i].querySelectorAll('.step'));
+
+  function render(){
+    slides.forEach((sl,i)=> sl.classList.toggle('active', i===index));
+    stepsOf(index).forEach((el,k)=> el.classList.toggle('show', k<step));
+    counter.textContent = (index+1)+' / '+slides.length;
+    fill.style.width = ((index+1)/slides.length*100)+'%';
+    back.disabled = (index===0 && step===0);
+    const label = slides[index].dataset.cta;
+    cta.textContent = (label && label!=='') ? label : 'Continuar';
+    Array.from(tocList.children).forEach(li=> li.classList.toggle('current', +li.dataset.goto===index));
+    const who = slides[index].dataset.who, tm = slides[index].dataset.time, p = PEOPLE[who];
+    speaker.innerHTML = p ? '<span class="sa" style="background:'+p.bg+'">'+p.ini+'</span>'+who+' <span class="st">· '+(tm||'')+'</span>' : '';
+    notesBar.innerHTML = '<b>Pontos-guia</b> <span style="opacity:.6;font-size:12px">· a fala completa está na janela do apresentador (P)</span>' + listHtml(pontosOf(slides[index]));
+    notesBar.classList.toggle('show', notesOn);
+    updatePresenter();
+    try{ history.replaceState(null,'','#'+(index+1)); }catch(e){}
+  }
+  function next(){ const st=stepsOf(index); if(step<st.length){step++;return render();} if(index<slides.length-1){index++;step=0;render();} }
+  function prev(){ if(step>0){step--;return render();} if(index>0){index--;step=stepsOf(index).length;render();} }
+  function goto(i){ index=Math.max(0,Math.min(slides.length-1,i)); step=0; render(); tocPanel.classList.remove('open'); }
+
+  function buildToc(){
+    slides.forEach((sl,i)=>{
+      const li=document.createElement('li');
+      li.className='toc-item'; li.dataset.goto=i;
+      const num=document.createElement('span'); num.className='toc-num'; num.textContent=String(i+1).padStart(2,'0');
+      const tt=document.createElement('span'); tt.textContent=sl.dataset.title || ('Slide '+(i+1));
+      li.appendChild(num); li.appendChild(tt);
+      li.addEventListener('click', ()=>goto(i));
+      tocList.appendChild(li);
+    });
+  }
+  const toggleToc = ()=> tocPanel.classList.toggle('open');
+
+  window.addEventListener('keydown', e=>{
+    switch(e.key){
+      case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
+      case 'Home': goto(0); break;
+      case 'End': goto(slides.length-1); break;
+      case 't': case 'T': toggleToc(); break;
+      case 'n': case 'N': notesOn=!notesOn; render(); break;
+      case 'p': case 'P': openPresenter(); break;
+      case 'Escape': tocPanel.classList.remove('open'); break;
+      case 'f': case 'F':
+        if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+        break;
+    }
+  });
+  cta.addEventListener('click', next);
+  back.addEventListener('click', prev);
+  document.getElementById('toc-toggle').addEventListener('click', toggleToc);
+  tocPanel.addEventListener('click', e=>{ if(e.target===tocPanel) tocPanel.classList.remove('open'); });
+
+  let tx=0;
+  window.addEventListener('touchstart', e=> tx=e.changedTouches[0].clientX, {passive:true});
+  window.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
+
+  buildToc(); fit();
+  const hash=parseInt(location.hash.replace('#',''),10);
+  if(hash && hash>=1 && hash<=slides.length) index=hash-1;
+  render();
+})();
+</script>
+</body>
+</html>
