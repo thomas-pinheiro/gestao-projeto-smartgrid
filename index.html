@@ -301,12 +301,35 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 .mbh{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:900; font-size:16px; margin-bottom:8px; letter-spacing:-.2px; }
 .mrh,.mr{ display:grid; grid-template-columns:34px 1fr 78px 92px 92px; gap:8px; align-items:center; }
 .mrh{ font-size:10.5px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; color:var(--soft); padding:0 4px 4px; }
-.mr{ background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:8px 8px; margin-top:6px; }
+.mr{ cursor:pointer; transition:.12s; background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:8px 8px; margin-top:6px; }
 .mid{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12.5px; color:var(--violet-dk); background:var(--paper2); border-radius:7px; text-align:center; padding:2px 0; }
 .mn{ font-weight:800; font-size:13.5px; line-height:1.2; }
 .mm{ font-weight:700; font-size:12.5px; color:var(--muted); } .mres{ font-weight:900; font-size:13px; line-height:1.15; }
 .mr .pill{ font-size:11px; padding:4px 8px; text-align:center; }
 .mbn{ margin-top:9px; font-size:12px; font-weight:600; color:var(--soft); line-height:1.35; }
+
+.mr:hover,.mr:focus-visible{ border-color:var(--violet); background:#FBF7FF; transform:translateY(-1px); outline:none; }
+#ind-modal{ position:absolute; inset:0; z-index:66; display:none; align-items:center; justify-content:center; background:rgba(15,12,30,.62); backdrop-filter:blur(2px); }
+#ind-modal.open{ display:flex; animation:slideIn .22s ease both; }
+.im-card{ width:1100px; max-height:600px; background:#fff; border:2px solid var(--violet); border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.45); display:flex; flex-direction:column; overflow:hidden; }
+.im-head{ display:flex; align-items:center; gap:14px; padding:14px 22px; background:#F1E8FD; border-bottom:1.5px solid #E0CEF7; }
+.im-code{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:#fff; background:var(--violet-dk); border-radius:10px; padding:4px 12px; }
+.im-ttl{ flex:1; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; letter-spacing:-.5px; line-height:1.1; }
+.im-grp{ font-size:12.5px; font-weight:800; color:var(--violet-dk); background:#fff; border:1px solid #E0CEF7; border-radius:999px; padding:4px 12px; white-space:nowrap; }
+.im-x{ font-family:inherit; font-weight:900; font-size:18px; width:38px; height:38px; border-radius:11px; border:1.5px solid #E0CEF7; background:#fff; color:var(--muted); cursor:pointer; }
+.im-meta{ display:grid; grid-template-columns:1fr 1.2fr 1.6fr 1.4fr; gap:14px; padding:12px 22px; border-bottom:1.5px solid var(--line); background:#FDFBFF; align-items:center; }
+.im-meta div{ font-size:15px; font-weight:800; line-height:1.25; }
+.im-meta b{ display:block; font-size:11px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; color:var(--violet-dk); margin-bottom:2px; }
+.im-body{ padding:14px 26px 6px; overflow:auto; }
+.im-body h4{ font-size:12px; font-weight:900; letter-spacing:.9px; text-transform:uppercase; color:var(--violet-dk); margin:6px 0 5px; }
+.im-body p{ font-size:16.5px; font-weight:600; line-height:1.4; margin-bottom:8px; }
+.im-body ul{ list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:8px; }
+.im-body li{ position:relative; padding-left:20px; font-size:16.5px; font-weight:600; line-height:1.35; }
+.im-body li::before{ content:''; position:absolute; left:0; top:8px; width:8px; height:8px; border-radius:50%; background:var(--violet); }
+.im-nota{ margin:2px 0 8px; padding:9px 14px; border-radius:10px; background:#FFF7E8; border:1px solid #F3DFBC; font-size:14px; font-weight:700; color:var(--amber-dk); }
+.im-foot{ display:flex; align-items:center; justify-content:space-between; padding:10px 22px 14px; }
+.im-foot button{ font-family:inherit; font-weight:800; font-size:14px; border:1.5px solid var(--line); border-bottom-width:3px; background:#fff; color:var(--muted); border-radius:12px; padding:8px 16px; cursor:pointer; }
+.im-foot span{ font-size:13px; font-weight:800; color:var(--soft); }
 
 /* ===== reveal por passos ===== */
 .step{ opacity:0; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
@@ -673,22 +696,22 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 13 — RESULTADOS -->
-  <section class="slide blk-gest" data-title="Metas e resultados" data-pontos="Duas famílias de metas: produto (o plano) e gestão (como trabalhamos)|PRODUTO: 4 de 4 metas atingidas (decisões, stakeholders, fases, riscos)|GESTÃO: participação atingida; prazo não verificável; auditoria final pendente|I8 (simulado) foi retirado com o escopo|Relatório, seção 9.1" data-who="Roque" data-time="0:45"
+  <section class="slide blk-gest" data-title="Metas e resultados" data-pontos="Duas famílias de metas: produto (o plano) e gestão (como trabalhamos)|PRODUTO: 4 de 4 metas atingidas (decisões, stakeholders, fases, riscos)|GESTÃO: participação atingida; prazo não verificável; auditoria final pendente|I8 (simulado) foi retirado com o escopo|CLIQUE em um indicador para ver como foi medido e atingido (← → trocam, Esc fecha)|Relatório, seção 9.1" data-who="Roque" data-time="0:45"
     data-notes="Aqui separamos as metas em dois grupos. O primeiro é o produto, o plano em si, medido por quatro indicadores, e todos foram atingidos: 12 decisões ligadas a artigos, contra a meta de nove; os 12 stakeholders com estratégia e canal; as quatro fases com gatilho, porta-voz e mensagem; e os 10 riscos revisados. O segundo grupo é a gestão do projeto, ou seja, como trabalhamos. A participação dos quatro integrantes foi atingida. O indicador de prazo não é verificável, porque as datas de conclusão não foram registradas de forma sistemática. E o de não conformidades de auditoria depende da auditoria final, que acontece hoje, nesta apresentação. O oitavo indicador, do simulado, foi retirado junto com o simulado.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Metas × resultados <span class="star">Relatório · seção 9.1</span></span>
+      <span class="eyebrow"><span class="dot"></span> Metas × resultados <span class="star">Relatório · seção 9.1</span> <span class="star" style="background:var(--violet-dk)">👆 Clique em um indicador</span></span>
       <h2 class="title" style="font-size:32px">O produto atingiu todas as metas; a gestão tem duas pendências</h2>
       <div class="cols" style="margin-top:6px;gap:16px;align-items:start">
         <div class="mblk" style="border-color:#CDEBD8;background:#F8FDF9">
           <div class="mbh" style="color:var(--green-dk)">📦 Meta do produto · o plano <span class="pill ok">4 de 4 atingidas</span></div>
           <div class="mrh"><span></span><span>Indicador</span><span>Meta</span><span>Resultado</span><span></span></div>
-          <div class="mr"><span class="mid">I4</span><span class="mn">Decisões ligadas a um artigo</span><span class="mm">9 ou mais</span><span class="mres">12</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I5</span><span class="mn">Stakeholders com estratégia e canal</span><span class="mm">100%</span><span class="mres">12 de 12</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I6</span><span class="mn">Fases com gatilho, porta-voz e mensagem</span><span class="mm">4 de 4</span><span class="mres">4 de 4</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I7</span><span class="mn">Riscos revisados</span><span class="mm">100%</span><span class="mres">10 de 10</span><span class="pill ok">Atingido</span></div>
+          <div class="mr" data-i="I4" tabindex="0" role="button"><span class="mid">I4</span><span class="mn">Decisões ligadas a um artigo</span><span class="mm">9 ou mais</span><span class="mres">12</span><span class="pill ok">Atingido</span></div><div class="mr" data-i="I5" tabindex="0" role="button"><span class="mid">I5</span><span class="mn">Stakeholders com estratégia e canal</span><span class="mm">100%</span><span class="mres">12 de 12</span><span class="pill ok">Atingido</span></div><div class="mr" data-i="I6" tabindex="0" role="button"><span class="mid">I6</span><span class="mn">Fases com gatilho, porta-voz e mensagem</span><span class="mm">4 de 4</span><span class="mres">4 de 4</span><span class="pill ok">Atingido</span></div><div class="mr" data-i="I7" tabindex="0" role="button"><span class="mid">I7</span><span class="mn">Riscos revisados</span><span class="mm">100%</span><span class="mres">10 de 10</span><span class="pill ok">Atingido</span></div>
           <div class="mbn">Critério de aceitação: plano com 4 fases, todo stakeholder com estratégia e canal, mensagens com estrutura fixa, decisões ligadas a artigos.</div>
         </div>
         <div class="mblk" style="border-color:#E5DAF6;background:#FCFAFF">
           <div class="mbh" style="color:var(--violet-dk)">🗂️ Meta da gestão · como trabalhamos <span class="pill hot">1 de 3 atingida</span></div>
           <div class="mrh"><span></span><span>Indicador</span><span>Meta</span><span>Resultado</span><span></span></div>
-          <div class="mr"><span class="mid">I2</span><span class="mn">Integrantes que contribuíram</span><span class="mm">4 de 4</span><span class="mres">4 de 4</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I1</span><span class="mn">Tarefas concluídas no prazo</span><span class="mm">85% ou mais</span><span class="mres">Não verificável</span><span class="pill hot">Sem resultado</span></div><div class="mr"><span class="mid">I3</span><span class="mn">Não conformidades de auditoria</span><span class="mm">0</span><span class="mres">Auditoria final hoje</span><span class="pill hot">Pendente</span></div>
+          <div class="mr" data-i="I2" tabindex="0" role="button"><span class="mid">I2</span><span class="mn">Integrantes que contribuíram</span><span class="mm">4 de 4</span><span class="mres">4 de 4</span><span class="pill ok">Atingido</span></div><div class="mr" data-i="I1" tabindex="0" role="button"><span class="mid">I1</span><span class="mn">Tarefas concluídas no prazo</span><span class="mm">85% ou mais</span><span class="mres">Não verificável</span><span class="pill hot">Sem resultado</span></div><div class="mr" data-i="I3" tabindex="0" role="button"><span class="mid">I3</span><span class="mn">Não conformidades de auditoria</span><span class="mm">0</span><span class="mres">Auditoria final hoje</span><span class="pill hot">Pendente</span></div>
           <div class="mbn">I8 (itens do simulado e tempo da 1ª comunicação) foi retirado junto com o simulado: não aplicável.</div>
         </div>
       </div>
@@ -761,6 +784,13 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     <div class="mm-body" id="mm-body"></div>
     <div class="mm-legend"><span style="background:#FFF3D6;color:var(--amber-dk);font-weight:800;border-radius:6px;padding:0 5px">[amarelo]</span> preencher na hora, só com informação verificada · <span style="background:#E6E6FA;color:var(--indigo-dk);font-weight:800;border-radius:6px;padding:0 5px">[roxo]</span> dado do cenário fictício, a trocar em outra distribuidora ou incidente.</div>
     <div class="mm-foot"><button id="mm-prev">‹ Anterior</button><span id="mm-pos"></span><button id="mm-next">Próxima ›</button></div>
+  </div></div>
+
+  <div id="ind-modal"><div class="im-card">
+    <div class="im-head"><span class="im-code" id="im-code"></span><span class="im-ttl" id="im-ttl"></span><span class="im-grp" id="im-grp"></span><button class="im-x" id="im-x" aria-label="Fechar">✕</button></div>
+    <div class="im-meta"><div><b>Meta</b><span id="im-meta"></span></div><div><b>Resultado</b><span id="im-res"></span></div><div><b>Situação</b><span class="pill" id="im-pill"></span></div><div><b>No relatório</b><span id="im-onde"></span></div></div>
+    <div class="im-body" id="im-body"></div>
+    <div class="im-foot"><button id="im-prev">‹ Anterior</button><span id="im-pos"></span><button id="im-next">Próximo ›</button></div>
   </div></div>
 
   <!-- notas do apresentador -->
@@ -945,6 +975,29 @@ const MSGS=[{"c": "M01", "t": "Alerta interno inicial", "f": "Fase 1 · Detecç�
   $('mm-next').addEventListener('click',()=>showMsg(mi+1));
   modal.addEventListener('click',e=>{ if(e.target===modal) closeMsg(); });
 
+const INDS=[{"c": "I4", "t": "Decisões ligadas a um artigo", "s": "Atingido", "k": "ok", "meta": "9 ou mais", "res": "12", "grp": "Meta do produto", "med": "Contagem das linhas da matriz de rastreabilidade científica. Cada linha liga um artigo a um conhecimento, a uma decisão do projeto e à evidência que a comprova.", "ating": ["12 linhas na matriz: 4 de Caleb et al., 3 de Oliveira et al., 3 de Ghamarimajd et al. e 2 do artigo de apoio (Hytönen e Ruoslahti)", "Exemplo: as mensagens não prometem causa nem prazo antes da confirmação técnica (Caleb et al.)", "Exemplo: o fluxo de aprovação combina controle e confiança (Oliveira et al.)", "Exemplo: cada stakeholder recebe um risco de comunicação (Ghamarimajd et al.)"], "nota": "O indicador confere que cada decisão tem um artigo de base. A qualidade da decisão em si é avaliada na leitura da matriz.", "onde": "Seção 2.2 · p. 7–8"}, {"c": "I5", "t": "Stakeholders com estratégia e canal", "s": "Atingido", "k": "ok", "meta": "100%", "res": "12 de 12", "grp": "Meta do produto", "med": "Para cada stakeholder do registro, verificar se há estratégia de engajamento na matriz poder × interesse e canais definidos no plano.", "ating": ["12 stakeholders identificados: 6 internos e 6 externos", "Todos classificados na matriz de poder × interesse, com estratégia de engajamento", "Todos com canal principal e canal alternativo na seção 8.2.2", "Hospitais recebem tratamento diferenciado: contato telefônico direto"], "nota": "", "onde": "Cap. 7 · p. 26–29 e seção 8.2.2 · p. 34"}, {"c": "I6", "t": "Fases com gatilho, porta-voz e mensagem-modelo", "s": "Atingido", "k": "ok", "meta": "4 de 4", "res": "4 de 4", "grp": "Meta do produto", "med": "Para cada uma das 4 fases do incidente, verificar se existem gatilho, porta-voz e pelo menos uma mensagem-modelo.", "ating": ["Fase 1: gatilho 08h00, porta-voz Centro de Operações, mensagem M01", "Fase 2: gatilhos 08h20 e 09h00, mensagens M02 a M04", "Fase 3: gatilho 10h30 (FDIA confirmado), mensagens M05 a M11", "Fase 4: gatilho novas informações verificadas, mensagens M12 e M13", "Porta-vozes: Centro de Operações nas fases 1 e 2; Comunicação Social nas fases 3 e 4, com aprovação da Diretoria"], "nota": "", "onde": "p. 30 (fases), p. 33 (porta-vozes) e p. 36–43 (mensagens)"}, {"c": "I7", "t": "Riscos revisados", "s": "Atingido", "k": "ok", "meta": "100%", "res": "10 de 10", "grp": "Meta do produto", "med": "Verificar se todos os riscos do registro (R01 a R10) foram revisados quanto à situação e à necessidade de ação corretiva.", "ating": ["Os 10 riscos foram revisados e a situação de cada um foi registrada", "8 ficaram controlados, 1 não ocorreu (R07, crise simulada) e 1 se materializou (R06, prazo curto)", "R06 foi tratado com a intensificação das atividades pendentes", "Riscos ligados entre si foram revisados juntos, conforme Ghamarimajd et al."], "nota": "", "onde": "Seção 4.3.1 · p. 14–15"}, {"c": "I2", "t": "Integrantes que contribuíram", "s": "Atingido", "k": "ok", "meta": "4 de 4", "res": "4 de 4", "grp": "Meta da gestão", "med": "Verificar se cada integrante tem ao menos uma contribuição substantiva registrada.", "ating": ["Andrey: termo de abertura, EAP, cronograma, quadro no Trello e slides", "Carlos: fichas dos artigos, matriz de rastreabilidade, cenário-base, mensagens-modelo e relatórios", "Maryane: registro e matriz de stakeholders, fases e gatilhos, porta-vozes, canais e fluxo de aprovação", "Thomas: matriz de riscos, indicadores, recursos e revisão de riscos"], "nota": "As contribuições estão na tabela de evidências individuais do relatório. O registro no Trello foi parcial.", "onde": "Seção 4.8 · p. 18–19"}, {"c": "I1", "t": "Tarefas concluídas no prazo", "s": "Sem resultado", "k": "hot", "meta": "85% ou mais", "res": "Não verificável", "grp": "Meta da gestão", "med": "Dividir as tarefas concluídas no prazo pelas tarefas com prazo no ciclo. Depende das datas de conclusão registradas no Trello.", "ating": ["As datas de conclusão não foram registradas de forma sistemática, então o cálculo não pode ser feito", "Houve atrasos: o R06 (prazo curto) se materializou", "A equipe intensificou a execução das atividades pendentes para recuperar o cronograma", "Por isso o risco R03 (ferramenta desatualizada) foi classificado como parcialmente controlado"], "nota": "Registramos que não conseguimos medir, em vez de estimar um número.", "onde": "Seções 4.3.1 e 9.1 · p. 14–16 e 44–45"}, {"c": "I3", "t": "Não conformidades de auditoria", "s": "Pendente", "k": "hot", "meta": "0", "res": "Auditoria final hoje", "grp": "Meta da gestão", "med": "Contar os critérios de auditoria (A1 a A6) não atendidos em cada auditoria do professor.", "ating": ["A auditoria de 20/11 não foi realizada pelo professor", "A auditoria final acontece em 27/11, durante a apresentação", "O resultado será conhecido depois da conferência dos registros pelo professor"], "nota": "", "onde": "Seção 9.1 · p. 45"}];
+  const imod=document.getElementById('ind-modal'); let ii=-1;
+  function showInd(i){
+    ii=(i+INDS.length)%INDS.length; const d=INDS[ii];
+    $('im-code').textContent=d.c; $('im-ttl').textContent=d.t; $('im-grp').textContent=d.grp;
+    $('im-meta').textContent=d.meta; $('im-res').textContent=d.res; $('im-onde').textContent=d.onde;
+    const pl=$('im-pill'); pl.textContent=d.s; pl.className='pill '+d.k;
+    $('im-body').innerHTML='<h4>Como foi medido</h4><p>'+esc(d.med)+'</p><h4>'+(d.k==='ok'?'Como foi atingido':'O que aconteceu')+'</h4><ul>'+d.ating.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(d.nota?'<div class="im-nota">'+esc(d.nota)+'</div>':'');
+    $('im-body').scrollTop=0; $('im-pos').textContent=(ii+1)+' de '+INDS.length;
+    imod.classList.add('open');
+  }
+  const closeInd=()=>{ imod.classList.remove('open'); ii=-1; };
+  const indOpen=()=>imod.classList.contains('open');
+  document.querySelectorAll('.mr[data-i]').forEach(el=>{
+    const go=()=>showInd(INDS.findIndex(x=>x.c===el.dataset.i));
+    el.addEventListener('click',go);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); go(); } });
+  });
+  $('im-x').addEventListener('click',closeInd);
+  $('im-prev').addEventListener('click',()=>showInd(ii-1));
+  $('im-next').addEventListener('click',()=>showInd(ii+1));
+  imod.addEventListener('click',e=>{ if(e.target===imod) closeInd(); });
+
   function fit(){ const s=Math.min(window.innerWidth/W, window.innerHeight/H); scaler.style.transform='scale('+s+')'; }
   window.addEventListener('resize', fit);
 
@@ -985,6 +1038,13 @@ const MSGS=[{"c": "M01", "t": "Alerta interno inicial", "f": "Fase 1 · Detecç�
   const toggleToc = ()=> tocPanel.classList.toggle('open');
 
   window.addEventListener('keydown', e=>{
+    if(indOpen()){
+      if(e.key==='Escape'){ closeInd(); }
+      else if(e.key==='ArrowRight'){ e.preventDefault(); showInd(ii+1); }
+      else if(e.key==='ArrowLeft'){ e.preventDefault(); showInd(ii-1); }
+      else if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key===' '){ e.preventDefault(); $('im-body').scrollBy(0, e.key==='ArrowUp'?-80:80); }
+      return;
+    }
     if(msgOpen()){
       if(e.key==='Escape'){ closeMsg(); }
       else if(e.key==='ArrowRight'){ e.preventDefault(); showMsg(mi+1); }
@@ -1007,14 +1067,14 @@ const MSGS=[{"c": "M01", "t": "Alerta interno inicial", "f": "Fase 1 · Detecç�
         break;
     }
   });
-  cta.addEventListener('click', ()=>{ if(msgOpen()) closeMsg(); else next(); });
-  back.addEventListener('click', ()=>{ if(msgOpen()) closeMsg(); else prev(); });
+  cta.addEventListener('click', ()=>{ if(indOpen()) closeInd(); else if(msgOpen()) closeMsg(); else next(); });
+  back.addEventListener('click', ()=>{ if(indOpen()) closeInd(); else if(msgOpen()) closeMsg(); else prev(); });
   document.getElementById('toc-toggle').addEventListener('click', toggleToc);
   tocPanel.addEventListener('click', e=>{ if(e.target===tocPanel) tocPanel.classList.remove('open'); });
 
   let tx=0;
   window.addEventListener('touchstart', e=> tx=e.changedTouches[0].clientX, {passive:true});
-  window.addEventListener('touchend', e=>{ if(msgOpen() || (e.target.closest && e.target.closest('#m-panel'))) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
+  window.addEventListener('touchend', e=>{ if(msgOpen() || indOpen() || (e.target.closest && e.target.closest('#m-panel'))) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
 
   buildToc(); fit();
   const hash=parseInt(location.hash.replace('#',''),10);
