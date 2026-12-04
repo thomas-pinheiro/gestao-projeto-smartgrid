@@ -297,6 +297,17 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 .mm-foot button{ font-family:inherit; font-weight:800; font-size:14px; border:1.5px solid var(--line); border-bottom-width:3px; background:#fff; color:var(--muted); border-radius:12px; padding:8px 16px; cursor:pointer; }
 .mm-foot span{ font-size:13px; font-weight:800; color:var(--soft); }
 
+.mblk{ border:1.5px solid var(--line); border-radius:18px; padding:14px 16px 12px; }
+.mbh{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:900; font-size:16px; margin-bottom:8px; letter-spacing:-.2px; }
+.mrh,.mr{ display:grid; grid-template-columns:34px 1fr 78px 92px 92px; gap:8px; align-items:center; }
+.mrh{ font-size:10.5px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; color:var(--soft); padding:0 4px 4px; }
+.mr{ background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:8px 8px; margin-top:6px; }
+.mid{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12.5px; color:var(--violet-dk); background:var(--paper2); border-radius:7px; text-align:center; padding:2px 0; }
+.mn{ font-weight:800; font-size:13.5px; line-height:1.2; }
+.mm{ font-weight:700; font-size:12.5px; color:var(--muted); } .mres{ font-weight:900; font-size:13px; line-height:1.15; }
+.mr .pill{ font-size:11px; padding:4px 8px; text-align:center; }
+.mbn{ margin-top:9px; font-size:12px; font-weight:600; color:var(--soft); line-height:1.35; }
+
 /* ===== reveal por passos ===== */
 .step{ opacity:0; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
 .step.show{ opacity:1; transform:none; pointer-events:auto; }
@@ -653,6 +664,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
           <div class="ch">⚠️ O que faltou</div>
           <ul>
             <li>Registro sistemático das datas de conclusão</li>
+            <li>Registro das contribuições individuais</li>
             <li>Por isso o I1 (tarefas no prazo) não é verificável</li>
           </ul>
         </div>
@@ -661,20 +673,24 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 13 — RESULTADOS -->
-  <section class="slide blk-gest" data-title="Resultados e indicadores" data-pontos="Metas de produto atingidas: 12 decisões (meta 9), 12 de 12 stakeholders, 4 de 4 fases, 10 de 10 riscos revisados|Participação: 4 de 4|Sem resultado: I1 (prazo) e I3 (a auditoria final é hoje)" data-who="Roque" data-time="0:45"
-    data-notes="Nos indicadores de produto, atingimos todas as metas: 12 decisões rastreadas, contra a meta de 9; os 12 stakeholders com estratégia e canal; as 4 fases completas; e os 10 riscos revisados. A participação dos quatro integrantes também foi atingida. Dois indicadores ficaram sem resultado: o de prazo, que já explicamos, e o de não conformidades, que depende da auditoria final, que acontece hoje, nesta apresentação.">
+  <section class="slide blk-gest" data-title="Metas e resultados" data-pontos="Duas famílias de metas: produto (o plano) e gestão (como trabalhamos)|PRODUTO: 4 de 4 metas atingidas (decisões, stakeholders, fases, riscos)|GESTÃO: participação atingida; prazo não verificável; auditoria final pendente|I8 (simulado) foi retirado com o escopo|Relatório, seção 9.1" data-who="Roque" data-time="0:45"
+    data-notes="Aqui separamos as metas em dois grupos. O primeiro é o produto, o plano em si, medido por quatro indicadores, e todos foram atingidos: 12 decisões ligadas a artigos, contra a meta de nove; os 12 stakeholders com estratégia e canal; as quatro fases com gatilho, porta-voz e mensagem; e os 10 riscos revisados. O segundo grupo é a gestão do projeto, ou seja, como trabalhamos. A participação dos quatro integrantes foi atingida. O indicador de prazo não é verificável, porque as datas de conclusão não foram registradas de forma sistemática. E o de não conformidades de auditoria depende da auditoria final, que acontece hoje, nesta apresentação. O oitavo indicador, do simulado, foi retirado junto com o simulado.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Resultados</span>
-      <h2 class="title">Indicadores: o produto atingiu as metas</h2>
-      <div class="stats" style="margin-top:6px">
-        <div class="stat a"><div class="meta">I4 · decisões rastreadas</div><div class="num">12</div><div class="lbl">meta: 9 ou mais</div></div>
-        <div class="stat b"><div class="meta">I5 · stakeholders com estratégia e canal</div><div class="num">12 de 12</div><div class="lbl">meta: 100%</div></div>
-        <div class="stat c"><div class="meta">I6 · fases completas</div><div class="num">4 de 4</div><div class="lbl">gatilho, porta-voz e mensagem-modelo</div></div>
-      </div>
-      <div class="grid c3" style="margin-top:6px">
-        <div class="card" style="border-bottom-color:var(--green)"><h3><small>I7 · riscos revisados</small>10 de 10 <span class="pill ok">Atingido</span></h3></div>
-        <div class="card" style="border-bottom-color:var(--green)"><h3><small>I2 · participação</small>4 de 4 <span class="pill ok">Atingido</span></h3></div>
-        <div class="card" style="border-bottom-color:var(--amber)"><h3><small>Sem resultado</small>I1 e I3 <span class="pill hot">Pendentes</span></h3><p>I1: datas não registradas. I3: auditoria final é hoje.</p></div>
+      <span class="eyebrow"><span class="dot"></span> Metas × resultados <span class="star">Relatório · seção 9.1</span></span>
+      <h2 class="title" style="font-size:32px">O produto atingiu todas as metas; a gestão tem duas pendências</h2>
+      <div class="cols" style="margin-top:6px;gap:16px;align-items:start">
+        <div class="mblk" style="border-color:#CDEBD8;background:#F8FDF9">
+          <div class="mbh" style="color:var(--green-dk)">📦 Meta do produto · o plano <span class="pill ok">4 de 4 atingidas</span></div>
+          <div class="mrh"><span></span><span>Indicador</span><span>Meta</span><span>Resultado</span><span></span></div>
+          <div class="mr"><span class="mid">I4</span><span class="mn">Decisões ligadas a um artigo</span><span class="mm">9 ou mais</span><span class="mres">12</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I5</span><span class="mn">Stakeholders com estratégia e canal</span><span class="mm">100%</span><span class="mres">12 de 12</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I6</span><span class="mn">Fases com gatilho, porta-voz e mensagem</span><span class="mm">4 de 4</span><span class="mres">4 de 4</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I7</span><span class="mn">Riscos revisados</span><span class="mm">100%</span><span class="mres">10 de 10</span><span class="pill ok">Atingido</span></div>
+          <div class="mbn">Critério de aceitação: plano com 4 fases, todo stakeholder com estratégia e canal, mensagens com estrutura fixa, decisões ligadas a artigos.</div>
+        </div>
+        <div class="mblk" style="border-color:#E5DAF6;background:#FCFAFF">
+          <div class="mbh" style="color:var(--violet-dk)">🗂️ Meta da gestão · como trabalhamos <span class="pill hot">1 de 3 atingida</span></div>
+          <div class="mrh"><span></span><span>Indicador</span><span>Meta</span><span>Resultado</span><span></span></div>
+          <div class="mr"><span class="mid">I2</span><span class="mn">Integrantes que contribuíram</span><span class="mm">4 de 4</span><span class="mres">4 de 4</span><span class="pill ok">Atingido</span></div><div class="mr"><span class="mid">I1</span><span class="mn">Tarefas concluídas no prazo</span><span class="mm">85% ou mais</span><span class="mres">Não verificável</span><span class="pill hot">Sem resultado</span></div><div class="mr"><span class="mid">I3</span><span class="mn">Não conformidades de auditoria</span><span class="mm">0</span><span class="mres">Auditoria final hoje</span><span class="pill hot">Pendente</span></div>
+          <div class="mbn">I8 (itens do simulado e tempo da 1ª comunicação) foi retirado junto com o simulado: não aplicável.</div>
+        </div>
       </div>
     </div>
   </section>
