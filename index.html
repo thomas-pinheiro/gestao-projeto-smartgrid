@@ -243,6 +243,9 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 .blk-end .eyebrow{ color:var(--green-dk); } .blk-end .eyebrow .dot{ background:var(--green); }
 .blk-end strong{ color:var(--green-dk); }
 
+.plan6 .card{ padding:14px 18px; } .plan6 .card h3{ font-size:16px; } .plan6 .card p{ font-size:13.5px; }
+.pg{ display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; letter-spacing:.4px; color:var(--cyan-dk); background:#E3F6F8; border:1px solid #C5E9ED; border-radius:999px; padding:2px 10px; }
+
 /* ===== reveal por passos ===== */
 .step{ opacity:0; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
 .step.show{ opacity:1; transform:none; pointer-events:auto; }
@@ -281,7 +284,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     <span class="brand"><span class="mk"></span> FDIA · Comunicação de Crise</span>
     <div class="ob-bar"><div class="ob-fill" id="ob-fill"></div></div>
     <span class="speaker" id="speaker"></span>
-    <span class="ob-counter" id="counter">1 / 15</span>
+    <span class="ob-counter" id="counter">1 / 16</span>
   </div>
 
   <!-- 01 — CAPA -->
@@ -308,7 +311,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 02 — PROBLEMA -->
-  <section class="slide blk-prob" data-title="O problema" data-pontos="Smart grids decidem com dados de sensores|FDIA = alguém altera esses dados de propósito|A pesquisa foca em detectar; resposta é pouco tratada (Caleb, 2026)|A distribuidora precisa decidir o que dizer sem saber a causa|Sem plano: mensagem atrasada, contraditória ou prematura|Essa é a lacuna do nosso projeto" data-who="Andrey" data-time="1:00"
+  <section class="slide blk-prob" data-title="O problema" data-pontos="Smart grids decidem com dados de sensores|FDIA = alguém altera esses dados de propósito|A pesquisa foca em detectar; resposta é pouco tratada (Caleb, 2026)|A distribuidora precisa decidir o que dizer sem saber a causa|Sem plano: mensagem atrasada, contraditória ou prematura|Essa é a lacuna do nosso projeto" data-who="Andrey" data-time="0:45"
     data-notes="Redes elétricas inteligentes dependem de dados de sensores e medidores para decidir. Num ataque de injeção de dados falsos, o FDIA, alguém altera essas medições de propósito, e a operação passa a decidir em cima de informação errada. A revisão de Caleb e colegas, de 2026, mostra que a maior parte da pesquisa trata de detecção, e que resposta e recuperação são pouco desenvolvidas. Na prática, quando a distribuidora percebe o problema, ela precisa decidir rápido o que dizer ao regulador, às equipes, aos consumidores e à imprensa, ainda sem saber a causa. Sem um plano, o risco é mensagem atrasada, contraditória ou prematura, e isso agrava o incidente. É essa lacuna que o nosso projeto trata.">
     <div class="stage">
       <span class="eyebrow"><span class="dot"></span> Problema</span>
@@ -327,7 +330,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 03 — OBJETIVO E ESCOPO -->
-  <section class="slide blk-prob" data-title="Objetivo e escopo" data-pontos="Objetivo: plano de comunicação e gestão de stakeholders, empresa fictícia|Produto gerencial, não técnico|Ficou de fora de propósito: detecção, resposta técnica, dados reais, jurídico" data-who="Andrey" data-time="0:45"
+  <section class="slide blk-prob" data-title="Objetivo e escopo" data-pontos="Objetivo: plano de comunicação e gestão de stakeholders, empresa fictícia|O plano é o produto: um manual escrito (próximo slide)|Produto gerencial, não técnico|Ficou de fora de propósito: detecção, resposta técnica, dados reais, jurídico" data-who="Andrey" data-time="0:45"
     data-notes="O objetivo foi elaborar esse plano para uma distribuidora de energia fictícia, definindo stakeholders, fases, porta-vozes, canais, fluxo de aprovação e mensagens-modelo. O enunciado não exige implementar detecção, então deixamos isso de fora de propósito, assim como a resposta técnica, os dados reais e os aspectos jurídicos detalhados. O nosso produto é gerencial: um plano de comunicação que não substitui o trabalho técnico de investigação e recuperação.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Objetivo e escopo</span>
@@ -358,8 +361,29 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     </div>
   </section>
 
+  <!-- 03b — O PLANO EM UMA PÁGINA -->
+  <section class="slide blk-plan" data-title="O plano em uma página" data-pontos="O plano é um manual escrito: capítulo 8 do relatório, p. 30 a 43|Responde 6 perguntas: quando, o que pode dizer, quem fala, por onde, quem aprova, o que dizer|Base do plano: cenário e stakeholders (cap. 5 a 7)|Gestão do projeto: cap. 3, 4, 9 e 10|Não é software: são textos e tabelas prontos para uma distribuidora usar" data-who="Andrey" data-time="1:00"
+    data-notes="Antes dos detalhes, vale deixar claro o que é o plano. O plano de comunicação de crise é um manual escrito, o capítulo 8 do relatório, das páginas 30 a 43. Ele diz a uma distribuidora, durante um ataque de dados falsos, seis coisas: quando agir, com as quatro fases; o que pode e o que não pode ser dito em cada fase; quem fala; por qual canal; quem aprova cada mensagem; e o que dizer, com 13 mensagens-modelo prontas. Esse plano se apoia no cenário e nos stakeholders, capítulos 5 a 7. O resto do relatório, capítulos 3, 4, 9 e 10, mostra como gerenciamos o projeto. Ou seja, o produto não é um software: são textos e tabelas prontos para uso. Nos próximos slides vamos percorrer cada parte.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> O resultado do projeto <span class="star">Relatório · cap. 8 · p. 30–43</span></span>
+      <h2 class="title">O plano: um manual de comunicação para o dia do ataque</h2>
+      <div class="grid c3 plan6" style="margin-top:8px">
+        <div class="card" style="border-bottom-color:var(--indigo)"><h3><small>1 · Quando</small>4 fases e gatilhos</h3><p>Quando cada comunicação começa.</p><span class="pg">p. 30 · slide 8</span></div>
+        <div class="card" style="border-bottom-color:var(--red)"><h3><small>2 · O que dizer</small>Permitido e proibido</h3><p>O que pode e o que não se afirma sem confirmação.</p><span class="pg">p. 31–32 · slide 8</span></div>
+        <div class="card" style="border-bottom-color:var(--cyan)"><h3><small>3 · Quem fala</small>Porta-vozes</h3><p>Centro de Operações, depois Comunicação Social.</p><span class="pg">p. 33 · slide 9</span></div>
+        <div class="card" style="border-bottom-color:var(--violet)"><h3><small>4 · Por onde</small>Canal principal e alternativo</h3><p>Dois canais para cada um dos 12 públicos.</p><span class="pg">p. 34 · slide 9</span></div>
+        <div class="card" style="border-bottom-color:var(--amber)"><h3><small>5 · Quem aprova</small>Fluxo de 7 etapas</h3><p>Nenhuma mensagem sai sem aprovação.</p><span class="pg">p. 35 · slide 9</span></div>
+        <div class="card" style="border-bottom-color:var(--green)"><h3><small>6 · O que falar</small>13 mensagens-modelo</h3><p>M01 a M13, prontas para preencher.</p><span class="pg">p. 36–43 · slide 10</span></div>
+      </div>
+      <div class="grid c2" style="margin-top:6px">
+        <div class="card" style="border-bottom-color:var(--soft)"><h3><small>Base do plano</small>Cenário e stakeholders</h3><p>Cap. 5 a 7 · p. 19–29 · slides 6 e 7</p></div>
+        <div class="card" style="border-bottom-color:var(--soft)"><h3><small>Como gerenciamos o projeto</small>Planejamento, execução e resultados</h3><p>Cap. 3, 4, 9 e 10 · p. 9–18 e 44–49 · slides 11 a 15</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 04 — ARTIGOS -->
-  <section class="slide blk-prob" data-title="Artigos e decisões" data-pontos="Usamos 3 artigos + 1 de apoio|Caleb: ação apressada gera apagão em cascata → mensagens sem causa nem prazo antes da confirmação|Oliveira: confiança e controle → aprovação por fase + mensagens pré-aprovadas|Ghamarimajd: stakeholders geram risco → 1 risco por stakeholder, ciclos semanais|Hytönen: comunicação oportuna, aberta e empática|Total: 12 decisões rastreadas" data-who="Carlos" data-time="1:30"
+  <section class="slide blk-prob" data-title="Artigos e decisões" data-pontos="Usamos 3 artigos + 1 de apoio|Caleb: ação apressada gera apagão em cascata → mensagens sem causa nem prazo antes da confirmação|Oliveira: confiança e controle → aprovação por fase + mensagens pré-aprovadas|Ghamarimajd: stakeholders geram risco → 1 risco por stakeholder, ciclos semanais|Hytönen: comunicação oportuna, aberta e empática|Total: 12 decisões rastreadas" data-who="Andrey" data-time="1:00"
     data-notes="Usamos os três artigos exigidos, mais um de apoio, e cada um sustentou decisões concretas. O artigo de Caleb mostra que ações corretivas apressadas podem causar apagões em cascata e que falsos positivos desestabilizam operadores. Por isso as mensagens não afirmam causa nem prazo antes da confirmação, e alertas não confirmados ficam na comunicação interna. O artigo de Oliveira liga o engajamento dos stakeholders à governança por confiança. Por isso começamos pela identificação dos stakeholders, e o fluxo de aprovação combina controle, com a aprovação por fase, e confiança, com mensagens pré-aprovadas para agir rápido. O de Ghamarimajd mostra que os stakeholders são fonte de risco e que os riscos têm interdependências, e daí vêm o risco de comunicação por stakeholder e o planejamento em ciclos semanais. O de Hytönen, de apoio, orienta uma comunicação oportuna, aberta e empática. Ao todo, são 12 decisões rastreadas na matriz de rastreabilidade do relatório.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Fundamentação científica</span>
@@ -375,10 +399,10 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 05 — CENÁRIO -->
-  <section class="slide blk-plan" data-title="O cenário" data-pontos="Distribuidora Energia Litoral, fictícia, Maceió, com hospitais|08h00 inconsistências → 08h20 interrupções → 09h00 suspeita → 10h30 FDIA confirmado|Ponto central: comunicar com informação incerta|Separar fato de hipótese" data-who="Carlos" data-time="1:00"
+  <section class="slide blk-plan" data-title="O cenário" data-pontos="Distribuidora Energia Litoral, fictícia, Maceió, com hospitais|08h00 inconsistências → 08h20 interrupções → 09h00 suspeita → 10h30 FDIA confirmado|Ponto central: comunicar com informação incerta|Separar fato de hipótese" data-who="Andrey" data-time="1:00"
     data-notes="Criamos a Distribuidora Energia Litoral, fictícia, que atende a região metropolitana de Maceió, incluindo hospitais. Às 8h, o Centro de Operações vê inconsistências no monitoramento. Às 8h20, chegam reclamações e as interrupções se confirmam. Às 9h, surge a suspeita de FDIA, e só às 10h30 há confirmação técnica, em parte dos dados. O ponto central do cenário é que a empresa precisa comunicar com informação incerta: distinguir o que é fato do que é hipótese, e não afirmar uma relação causal que ainda não existe.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Cenário-base</span>
+      <span class="eyebrow"><span class="dot"></span> Cenário-base <span class="star">Relatório · p. 19–22</span></span>
       <h2 class="title">Distribuidora Energia Litoral (fictícia)</h2>
       <p class="subtitle">Região metropolitana de Maceió · residências, comércio, indústrias e serviços essenciais, como hospitais.</p>
       <div class="tl" style="margin-top:8px">
@@ -392,10 +416,10 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 06 — STAKEHOLDERS -->
-  <section class="slide blk-plan" data-title="Stakeholders e matriz" data-pontos="12 stakeholders: 6 internos e 6 externos|Registramos papel, necessidade e risco de comunicação|Gerenciar de perto: 6 (inclui regulador e imprensa)|Manter satisfeitos: operador do sistema e Defesa Civil|Mesmo quadrante ≠ mesma necessidade: hospitais têm contato direto e prioritário" data-who="Maryane" data-time="1:15"
+  <section class="slide blk-plan" data-title="Stakeholders e matriz" data-pontos="12 stakeholders: 6 internos e 6 externos|Registramos papel, necessidade e risco de comunicação|Gerenciar de perto: 6 (inclui regulador e imprensa)|Manter satisfeitos: operador do sistema e Defesa Civil|Mesmo quadrante ≠ mesma necessidade: hospitais têm contato direto e prioritário" data-who="Thomas" data-time="1:15"
     data-notes="Identificamos 12 stakeholders, seis internos e seis externos, e para cada um registramos o papel, a necessidade de informação e o risco de comunicação. Classificamos todos por poder e interesse. Seis ficaram em gerenciar de perto, entre eles o regulador e a imprensa. O operador do sistema e a Defesa Civil ficaram em manter satisfeitos. Os consumidores e dois setores internos ficaram em manter informados. Um detalhe importante: estar no mesmo quadrante não significa mesma necessidade. Os hospitais, por exemplo, têm baixo poder formal, mas recebem contato telefônico direto e prioritário, porque a continuidade de serviços essenciais exige atenção diferenciada.">
     <div class="stage top" style="gap:10px">
-      <span class="eyebrow"><span class="dot"></span> Stakeholders · 6 internos + 6 externos</span>
+      <span class="eyebrow"><span class="dot"></span> Stakeholders · 6 internos + 6 externos <span class="star">Relatório · p. 23–29</span></span>
       <h2 class="title" style="margin-bottom:2px">Matriz de poder × interesse</h2>
       <div class="mx-wrap">
         <div class="mx-y">Poder →</div>
@@ -418,10 +442,10 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 07 — FASES -->
-  <section class="slide blk-plan" data-title="Fases e gatilhos" data-pontos="4 fases, cada uma com gatilho, objetivo e público|Fase 1: só interna · Fase 2: mobiliza e orienta consumidores|Fase 3: FDIA confirmado, comunicação ampla · Fase 4: normalização só após validação técnica|Definimos o que pode e o que não pode ser afirmado em cada fase|10 regras gerais; os horários são marcos, não prazos" data-who="Maryane" data-time="1:15"
+  <section class="slide blk-plan" data-title="Fases e gatilhos" data-pontos="4 fases, cada uma com gatilho, objetivo e público|Fase 1: só interna · Fase 2: mobiliza e orienta consumidores|Fase 3: FDIA confirmado, comunicação ampla · Fase 4: normalização só após validação técnica|Definimos o que pode e o que não pode ser afirmado em cada fase|10 regras gerais; os horários são marcos, não prazos" data-who="Thomas" data-time="1:15"
     data-notes="O plano tem quatro fases, cada uma com um gatilho, um objetivo e um público prioritário. Na fase 1, a comunicação é só interna. Na fase 2, mobilizamos os setores e já orientamos os consumidores sobre as interrupções confirmadas. Na fase 3, depois da confirmação do FDIA, a comunicação se amplia e é coordenada para todos os públicos. Na fase 4, acompanhamos a evolução até a normalização, e o comunicado de encerramento só sai depois da validação técnica. Para cada fase, definimos o que pode ser dito e o que não pode ser afirmado sem confirmação, por exemplo causa do incidente, extensão total ou prazo de recuperação. E temos 10 regras gerais, como distinguir fato de hipótese e comunicar as incertezas com clareza. Os horários do cenário são marcos da simulação, e não prazos obrigatórios para emitir comunicados.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Plano de comunicação · 4 fases</span>
+      <span class="eyebrow"><span class="dot"></span> Plano de comunicação · 4 fases <span class="star">Relatório · p. 30–32</span></span>
       <h2 class="title">Cada fase tem gatilho, objetivo e público</h2>
       <div class="grid c4" style="margin-top:8px">
         <div class="phase" style="border-bottom-color:var(--indigo)">
@@ -447,15 +471,16 @@ strong{ color:var(--indigo-dk); font-weight:800; }
           <div class="lb">Encerramento</div><div class="tx">Só após validação técnica</div>
         </div>
       </div>
+      <div class="cols" style="margin-top:6px"><div class="col good" style="padding:14px 22px"><div class="ch" style="font-size:16px;margin-bottom:6px">✅ Pode ser dito</div><ul><li>O que já foi confirmado, como interrupções e início da verificação</li></ul></div><div class="col warn" style="padding:14px 22px"><div class="ch" style="font-size:16px;margin-bottom:6px">🚫 Não afirmar sem confirmação</div><ul><li>Causa do incidente, extensão total ou prazo de recuperação</li></ul></div></div>
       <div class="note"><span class="b">10 regras</span> Fato × hipótese · transparência sobre incertezas · prioridade aos públicos críticos. Horários = marcos do cenário, não prazos.</div>
     </div>
   </section>
 
   <!-- 08 — PORTA-VOZES, CANAIS, FLUXO -->
-  <section class="slide blk-plan" data-title="Porta-vozes, canais e fluxo" data-pontos="Fases 1 e 2: Centro de Operações lidera, com TI/OT|Fases 3 e 4: Comunicação Social coordena; Diretoria aprova|Canal principal e alternativo para cada stakeholder|Fluxo de 7 etapas: levantamento, técnica, elaboração, jurídica, aprovação, divulgação, registro|Isso evita mensagens contraditórias" data-who="Maryane" data-time="1:00"
+  <section class="slide blk-plan" data-title="Porta-vozes, canais e fluxo" data-pontos="Fases 1 e 2: Centro de Operações lidera, com TI/OT|Fases 3 e 4: Comunicação Social coordena; Diretoria aprova|Canal principal e alternativo para cada stakeholder|Fluxo de 7 etapas: levantamento, técnica, elaboração, jurídica, aprovação, divulgação, registro|Isso evita mensagens contraditórias" data-who="Thomas" data-time="1:00"
     data-notes="Definimos quem fala em cada fase: nas duas primeiras, o Centro de Operações lidera a comunicação interna, com apoio da TI/OT e Segurança. Nas fases 3 e 4, a Comunicação Social assume a coordenação, e a Diretoria aprova os comunicados mais relevantes. Cada stakeholder tem um canal principal e um alternativo, para o caso de indisponibilidade. E nenhuma mensagem sai sem passar por um fluxo de sete etapas: levantamento das informações, validação técnica, elaboração da mensagem, validação jurídica e regulatória, aprovação institucional, divulgação e registro. Esse fluxo é o que evita mensagens contraditórias.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Governança da comunicação</span>
+      <span class="eyebrow"><span class="dot"></span> Governança da comunicação <span class="star">Relatório · p. 33–35</span></span>
       <h2 class="title">Quem fala, por onde e com qual aprovação</h2>
       <div class="grid c2" style="margin-top:6px">
         <div class="card" style="border-bottom-color:var(--cyan)"><span class="ico">🎙️</span><h3>Porta-vozes por fase</h3><p><b>Fases 1 e 2:</b> Centro de Operações, com apoio de TI/OT. <b>Fases 3 e 4:</b> Comunicação Social coordena; a Diretoria aprova os comunicados de maior relevância.</p></div>
@@ -475,10 +500,10 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 09 — MENSAGENS -->
-  <section class="slide blk-plan" data-title="Mensagens-modelo" data-pontos="13 mensagens (M01 a M13), todas as fases e públicos|Estrutura fixa: o que se sabe · o que não se sabe · o que fazemos · próxima atualização|Exemplo M06 (consumidores): admite o incidente, diz que a extensão é desconhecida, marca horário|Campos entre colchetes só com informação verificada|Base: Hytönen e Ruoslahti" data-who="Carlos" data-time="1:15"
+  <section class="slide blk-plan" data-title="Mensagens-modelo" data-pontos="13 mensagens (M01 a M13), todas as fases e públicos|Estrutura fixa: o que se sabe · o que não se sabe · o que fazemos · próxima atualização|Exemplo M06 (consumidores): admite o incidente, diz que a extensão é desconhecida, marca horário|Campos entre colchetes só com informação verificada|Base: Hytönen e Ruoslahti" data-who="Thomas" data-time="1:15"
     data-notes="O plano tem 13 mensagens-modelo, de M01 a M13, para as quatro fases e para cada público: alerta interno, comunicado aos consumidores, aos hospitais, ao regulador, ao operador, à Defesa Civil, à imprensa, e os comunicados de acompanhamento e de normalização. Todas seguem a mesma estrutura: o que se sabe, o que não se sabe, o que está sendo feito e quando haverá nova atualização. Aqui vemos a M06, para os consumidores: ela admite o incidente, diz que a extensão ainda é desconhecida e marca o próximo horário. Os campos entre colchetes só são preenchidos com informação verificada. As mensagens foram escritas seguindo os princípios de Hytönen e Ruoslahti: comunicação oportuna, aberta, empática, com responsabilidade.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Biblioteca de mensagens</span>
+      <span class="eyebrow"><span class="dot"></span> Biblioteca de mensagens <span class="star">Relatório · p. 36–43</span></span>
       <h2 class="title">13 mensagens-modelo, uma estrutura fixa</h2>
       <div class="msglayout" style="margin-top:8px">
         <div>
@@ -504,11 +529,11 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 10 — GESTÃO -->
-  <section class="slide blk-gest" data-title="Gestão do projeto" data-pontos="EAP: 6 pacotes e 19 tarefas (T01 a T19), 2 ciclos semanais|RACI: um responsável pela aprovação por atividade|10 riscos; o maior: prazo curto, R06 (nível 16)|Riscos interdependentes: prazo agrava participação e mudança de requisito" data-who="Thomas" data-time="1:00"
-    data-notes="Gerenciamos o projeto com uma EAP de seis pacotes de trabalho, que desdobra em 19 tarefas, de T01 a T19, distribuídas em dois ciclos semanais alinhados às auditorias. Cada atividade tem um responsável pela aprovação na matriz RACI. Identificamos 10 riscos, avaliados por probabilidade e impacto, e o maior deles era o prazo curto de 14 dias, o R06, nível 16. Seguindo Ghamarimajd, registramos também as interdependências: o prazo curto agrava a participação desigual e a mudança de requisito, por exemplo.">
+  <section class="slide blk-gest" data-title="Gestão do projeto" data-pontos="EAP (Estrutura Analítica do Projeto): 6 pacotes e 19 tarefas (T01 a T19), 2 ciclos semanais|RACI: um responsável pela aprovação por atividade|10 riscos; o maior: prazo curto, R06 (nível 16)|Riscos interdependentes: prazo agrava participação e mudança de requisito" data-who="Thomas" data-time="1:00"
+    data-notes="Gerenciamos o projeto com uma EAP (Estrutura Analítica do Projeto) de seis pacotes de trabalho, que desdobra em 19 tarefas, de T01 a T19, distribuídas em dois ciclos semanais alinhados às auditorias. Cada atividade tem um responsável pela aprovação na matriz RACI. Identificamos 10 riscos, avaliados por probabilidade e impacto, e o maior deles era o prazo curto de 14 dias, o R06, nível 16. Seguindo Ghamarimajd, registramos também as interdependências: o prazo curto agrava a participação desigual e a mudança de requisito, por exemplo.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Gestão do projeto</span>
-      <h2 class="title">EAP com 6 pacotes e 19 tarefas</h2>
+      <h2 class="title">EAP (Estrutura Analítica do Projeto) com 6 pacotes e 19 tarefas</h2>
       <div class="grid c3 eap" style="margin-top:6px">
         <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">1</span>Gerenciamento</h3><div class="tk"><span>T01</span><span>T02</span><span>T04</span><span>T06</span><span>T07</span><span>T10</span><span>T14</span></div></div>
         <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">2</span>Fundamentação científica</h3><div class="tk"><span>T03</span><span>T05</span></div></div>
@@ -526,7 +551,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 11 — EXECUÇÃO -->
-  <section class="slide blk-gest" data-title="Planejado × realizado" data-pontos="R06 se materializou: atrasos; intensificamos as tarefas|Simulado de mesa retirado (T15, T16, I8): não era exigido e não coube no prazo|Por isso o plano é proposta, não validada empiricamente|T14: crise de 20/11 não foi apresentada → não aplicável|Demais riscos sob controle, exceto a ferramenta" data-who="Thomas" data-time="1:15"
+  <section class="slide blk-gest" data-title="Planejado × realizado" data-pontos="R06 se materializou: atrasos; intensificamos as tarefas|Simulado de mesa retirado (T15, T16, I8): não era exigido e não coube no prazo|Por isso o plano é proposta, não validada empiricamente|T14: crise de 20/11 não foi apresentada → não aplicável|Demais riscos sob controle, exceto a ferramenta" data-who="Roque" data-time="1:15"
     data-notes="Aqui comparamos o planejado com o realizado. O risco que mais nos afetou foi o R06: o prazo curto se materializou e houve atrasos, que tratamos intensificando as tarefas pendentes. Por causa disso, registramos uma mudança de escopo: o simulado de mesa, que tínhamos previsto para validar o plano, foi retirado, junto com os ajustes que dependiam dele e o indicador I8. O simulado não era exigido pelo enunciado, e o prazo não permitiria executá-lo com qualidade. A consequência é que apresentamos o plano como uma proposta ainda não validada empiricamente, e isso aparece nas limitações. A tarefa T14, a resposta à crise de 20/11, ficou como não aplicável, porque a crise não foi apresentada às equipes. Os demais riscos ficaram sob controle, com exceção do uso da ferramenta, que veremos agora.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Relatório de execução</span>
@@ -545,8 +570,8 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 12 — TRELLO -->
-  <section class="slide blk-gest" data-title="Ferramenta colaborativa" data-pontos="Trello organizou atividades e responsáveis; o professor tem acesso|Faltou registrar datas de conclusão e contribuições|Por isso o I1 não é verificável e o R03 ficou parcial|DEMONSTRAÇÃO (30 s): abrir o quadro → listas e cartões → um cartão com histórico" data-who="Thomas" data-time="0:45"
-    data-notes="Usamos o Trello para organizar as atividades e os responsáveis, e o professor tem acesso ao quadro. Vamos mostrar o quadro agora. Reconhecemos com transparência que o registro das datas de conclusão e das contribuições individuais não foi mantido de forma sistemática. Por isso o indicador de prazo, o I1, não é verificável, e classificamos o risco R03, ferramenta desatualizada, como parcialmente controlado. DEMONSTRAÇÃO (30 s): abrir o quadro, mostrar listas e cartões com responsáveis e abrir um cartão com o histórico de atividades.">
+  <section class="slide blk-gest" data-title="Ferramenta colaborativa" data-pontos="Trello organizou atividades e responsáveis; o professor tem acesso|Faltou registrar datas de conclusão e contribuições|Por isso o I1 não é verificável e o R03 ficou parcial" data-who="Roque" data-time="0:30"
+    data-notes="Usamos o Trello para organizar as atividades e os responsáveis, e o professor tem acesso ao quadro. Reconhecemos com transparência que o registro das datas de conclusão e das contribuições individuais não foi mantido de forma sistemática. Por isso o indicador de prazo, o I1, não é verificável, e classificamos o risco R03, ferramenta desatualizada, como parcialmente controlado.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Ferramenta colaborativa</span>
       <h2 class="title">Trello: o que funcionou e o que faltou</h2>
@@ -568,12 +593,11 @@ strong{ color:var(--indigo-dk); font-weight:800; }
           </ul>
         </div>
       </div>
-      <div class="note"><span class="b">Demonstração ao vivo</span> <a href="https://trello.com/b/R9WlfAEQ/fdia-gestao-de-projetos-ifal" target="_blank" rel="noopener">trello.com/b/R9WlfAEQ/fdia-gestao-de-projetos-ifal</a></div>
     </div>
   </section>
 
   <!-- 13 — RESULTADOS -->
-  <section class="slide blk-gest" data-title="Resultados e indicadores" data-pontos="Metas de produto atingidas: 12 decisões (meta 9), 12 de 12 stakeholders, 4 de 4 fases, 10 de 10 riscos revisados|Participação: 4 de 4|Sem resultado: I1 (prazo) e I3 (a auditoria final é hoje)" data-who="Thomas" data-time="0:45"
+  <section class="slide blk-gest" data-title="Resultados e indicadores" data-pontos="Metas de produto atingidas: 12 decisões (meta 9), 12 de 12 stakeholders, 4 de 4 fases, 10 de 10 riscos revisados|Participação: 4 de 4|Sem resultado: I1 (prazo) e I3 (a auditoria final é hoje)" data-who="Roque" data-time="0:45"
     data-notes="Nos indicadores de produto, atingimos todas as metas: 12 decisões rastreadas, contra a meta de 9; os 12 stakeholders com estratégia e canal; as 4 fases completas; e os 10 riscos revisados. A participação dos quatro integrantes também foi atingida. Dois indicadores ficaram sem resultado: o de prazo, que já explicamos, e o de não conformidades, que depende da auditoria final, que acontece hoje, nesta apresentação.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Resultados</span>
@@ -592,7 +616,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 14 — LIMITAÇÕES E RECOMENDAÇÕES -->
-  <section class="slide blk-end" data-title="Limitações e recomendações" data-pontos="Limitações: não validado, cenário único, sem meta de tempo|Próximos passos: simulado de mesa + meta de tempo|Validar com especialistas|Reavaliar o poder da Comunicação Social (baixo, mas é porta-voz nas fases 3 e 4)" data-who="Andrey" data-time="1:00"
+  <section class="slide blk-end" data-title="Limitações e recomendações" data-pontos="Limitações: não validado, cenário único, sem meta de tempo|Próximos passos: simulado de mesa + meta de tempo|Validar com especialistas|Reavaliar o poder da Comunicação Social (baixo, mas é porta-voz nas fases 3 e 4)" data-who="Roque" data-time="1:00"
     data-notes="As principais limitações são claras. O plano não foi validado em simulado nem avaliado por especialistas, o cenário é único e fictício, e não definimos uma meta de tempo para a primeira comunicação. Como recomendações, o próximo passo natural é realizar o simulado de mesa, cronometrar a primeira comunicação e definir essa meta, além de validar o plano com especialistas do setor elétrico, de segurança e da área jurídica. Também recomendamos reavaliar o poder atribuído à Comunicação Social na matriz: classificamos como baixo, mas ela coordena a comunicação institucional nas fases 3 e 4 e é a principal porta-voz perante a imprensa.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Limitações e recomendações</span>
@@ -621,11 +645,12 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 15 — CONCLUSÃO -->
-  <section class="slide blk-end" data-title="Conclusão" data-pontos="Entregamos um plano completo, fundamentado e rastreado|Lição 1: prazo curto exige escopo mínimo|Lição 2: validação precisa de folga no cronograma|Lição 3: risco de terceiros precisa de plano alternativo|Agradecer e abrir para perguntas" data-cta="FIM" data-who="Andrey" data-time="0:45"
-    data-notes="Em resumo, entregamos um plano de comunicação de crise completo para incidentes de FDIA, com stakeholders, fases, porta-vozes, canais, fluxo de aprovação e mensagens-modelo, fundamentado nos artigos e rastreado até as decisões. Aprendemos três coisas: que um prazo curto exige escopo mínimo desde o início; que a validação precisa de folga reservada no cronograma, e foi o que não coube; e que riscos que dependem de terceiros, como a crise de 20/11, pedem um plano alternativo. Obrigado. Estamos à disposição para perguntas.">
+  <section class="slide blk-end" data-title="Conclusão" data-pontos="Entregamos um plano completo, fundamentado e rastreado: cap. 8, p. 30 a 43|Lição 1: prazo curto exige escopo mínimo|Lição 2: validação precisa de folga no cronograma|Lição 3: risco de terceiros precisa de plano alternativo|Agradecer e abrir para perguntas" data-cta="FIM" data-who="Roque" data-time="0:45"
+    data-notes="Em resumo, entregamos um plano de comunicação de crise completo, que está no capítulo 8 do relatório, para incidentes de FDIA, com stakeholders, fases, porta-vozes, canais, fluxo de aprovação e mensagens-modelo, fundamentado nos artigos e rastreado até as decisões. Aprendemos três coisas: que um prazo curto exige escopo mínimo desde o início; que a validação precisa de folga reservada no cronograma, e foi o que não coube; e que riscos que dependem de terceiros, como a crise de 20/11, pedem um plano alternativo. Obrigado. Estamos à disposição para perguntas.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Conclusão</span>
       <h2 class="title">Um plano completo e três lições</h2>
+      <p class="subtitle" style="margin-top:2px">O plano está no <strong>capítulo 8 do relatório (p. 30–43)</strong>.</p>
       <div class="path" style="margin-top:4px">
         <span class="p">👥 12 stakeholders</span><span class="arr">·</span>
         <span class="p">🔁 4 fases</span><span class="arr">·</span>
@@ -684,7 +709,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 
   const PEOPLE = {
     'Andrey': {ini:'AA', bg:'linear-gradient(135deg,#5B5BD6,#4444AE)'},
-    'Carlos': {ini:'CF', bg:'linear-gradient(135deg,#0E9AAa,#0B7A86)'},
+    'Roque': {ini:'CF', bg:'linear-gradient(135deg,#0E9AAa,#0B7A86)'},
     'Maryane':{ini:'MO', bg:'linear-gradient(135deg,#E08600,#B96E00)'},
     'Thomas': {ini:'TP', bg:'linear-gradient(135deg,#23A55A,#1B8447)'}
   };
