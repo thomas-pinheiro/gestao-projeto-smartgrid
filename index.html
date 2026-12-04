@@ -246,6 +246,26 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 .plan6 .card{ padding:14px 18px; } .plan6 .card h3{ font-size:16px; } .plan6 .card p{ font-size:13.5px; }
 .pg{ display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; letter-spacing:.4px; color:var(--cyan-dk); background:#E3F6F8; border:1px solid #C5E9ED; border-radius:999px; padding:2px 10px; }
 
+/* ===== notas no celular ===== */
+#m-btn{ position:fixed; right:12px; bottom:12px; z-index:200; display:none; font-family:inherit; font-weight:800; font-size:15px;
+  background:#9333EA; color:#fff; border:none; border-radius:999px; padding:12px 18px; box-shadow:0 4px 14px rgba(0,0,0,.4); cursor:pointer; }
+#m-panel{ position:fixed; left:0; right:0; bottom:0; z-index:210; height:62vh; display:none; flex-direction:column;
+  background:#15131F; color:#EDE9FB; border-top:3px solid #9333EA; border-radius:18px 18px 0 0; box-shadow:0 -10px 40px rgba(0,0,0,.5); }
+#m-panel.open{ display:flex; }
+#m-head{ display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid #2D2950; }
+#m-head b{ flex:1; font-size:16px; line-height:1.2; }
+#m-head small{ display:block; font-size:12px; color:#9C93C9; font-weight:700; }
+#m-body{ flex:1; overflow:auto; padding:14px 18px; }
+#m-body ul{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+#m-body li{ position:relative; padding-left:22px; font-size:19px; line-height:1.4; font-weight:600; color:#fff; }
+#m-body li::before{ content:''; position:absolute; left:0; top:9px; width:9px; height:9px; border-radius:50%; background:#9333EA; }
+#m-body li.cue{ color:#FFD58A; }
+#m-foot{ display:flex; gap:8px; padding:10px 14px; border-top:1px solid #2D2950; }
+#m-panel button{ font-family:inherit; font-weight:800; font-size:15px; border:none; border-radius:12px; padding:11px 14px; background:#2D2950; color:#DAD5F5; cursor:pointer; }
+#m-panel button.pri{ background:#5B5BD6; color:#fff; flex:1; }
+@media (max-width:900px), (pointer:coarse){ #m-btn{ display:block; } }
+#m-btn.hide{ display:none !important; }
+
 /* ===== reveal por passos ===== */
 .step{ opacity:0; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
 .step.show{ opacity:1; transform:none; pointer-events:auto; }
@@ -529,11 +549,11 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 10 — GESTÃO -->
-  <section class="slide blk-gest" data-title="Gestão do projeto" data-pontos="EAP (Estrutura Analítica do Projeto): 6 pacotes e 19 tarefas (T01 a T19), 2 ciclos semanais|RACI: um responsável pela aprovação por atividade|10 riscos; o maior: prazo curto, R06 (nível 16)|Riscos interdependentes: prazo agrava participação e mudança de requisito" data-who="Thomas" data-time="1:00"
-    data-notes="Gerenciamos o projeto com uma EAP (Estrutura Analítica do Projeto) de seis pacotes de trabalho, que desdobra em 19 tarefas, de T01 a T19, distribuídas em dois ciclos semanais alinhados às auditorias. Cada atividade tem um responsável pela aprovação na matriz RACI. Identificamos 10 riscos, avaliados por probabilidade e impacto, e o maior deles era o prazo curto de 14 dias, o R06, nível 16. Seguindo Ghamarimajd, registramos também as interdependências: o prazo curto agrava a participação desigual e a mudança de requisito, por exemplo.">
+  <section class="slide blk-gest" data-title="Gestão do projeto" data-pontos="EAP: 6 pacotes e 19 tarefas (T01 a T19), 2 ciclos semanais|RACI: um responsável pela aprovação por atividade|10 riscos; o maior: prazo curto, R06 (nível 16)|Riscos interdependentes: prazo agrava participação e mudança de requisito" data-who="Thomas" data-time="1:00"
+    data-notes="Gerenciamos o projeto com uma EAP de seis pacotes de trabalho, que desdobra em 19 tarefas, de T01 a T19, distribuídas em dois ciclos semanais alinhados às auditorias. Cada atividade tem um responsável pela aprovação na matriz RACI. Identificamos 10 riscos, avaliados por probabilidade e impacto, e o maior deles era o prazo curto de 14 dias, o R06, nível 16. Seguindo Ghamarimajd, registramos também as interdependências: o prazo curto agrava a participação desigual e a mudança de requisito, por exemplo.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Gestão do projeto</span>
-      <h2 class="title">EAP (Estrutura Analítica do Projeto) com 6 pacotes e 19 tarefas</h2>
+      <h2 class="title">EAP com 6 pacotes e 19 tarefas</h2>
       <div class="grid c3 eap" style="margin-top:6px">
         <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">1</span>Gerenciamento</h3><div class="tk"><span>T01</span><span>T02</span><span>T04</span><span>T06</span><span>T07</span><span>T10</span><span>T14</span></div></div>
         <div class="card" style="border-bottom-color:var(--violet)"><h3><span class="no">2</span>Fundamentação científica</h3><div class="tk"><span>T03</span><span>T05</span></div></div>
@@ -691,6 +711,13 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 </div>
 </div>
 
+<button id="m-btn">📝 Ver notas</button>
+<div id="m-panel">
+  <div id="m-head"><b id="m-ttl"></b><button id="m-mode">Fala completa</button><button id="m-x">✕</button></div>
+  <div id="m-body"></div>
+  <div id="m-foot"><button id="m-prev">‹ Voltar</button><button class="pri" id="m-next">Avançar ›</button></div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -783,6 +810,24 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     clearInterval(tick); tick=setInterval(updateTimers, 500);
     updatePresenter();
   }
+  /* ---------- notas no celular ---------- */
+  const mBtn=document.getElementById('m-btn'), mPanel=document.getElementById('m-panel');
+  const mBody=document.getElementById('m-body'), mTtl=document.getElementById('m-ttl'), mMode=document.getElementById('m-mode');
+  let mFull=false;
+  function updateMobile(){
+    const sl=slides[index];
+    mTtl.innerHTML=esc((index+1)+'/'+slides.length+' · '+(sl.dataset.title||''))+'<small>'+esc((sl.dataset.who||'')+' · '+(sl.dataset.time||''))+'</small>';
+    mBody.innerHTML = mFull ? listHtml(bulletsOf(sl.dataset.notes)) : listHtml(pontosOf(sl));
+    mBody.scrollTop=0;
+    mMode.textContent = mFull ? 'Pontos-guia' : 'Fala completa';
+  }
+  function setMobile(open){ mPanel.classList.toggle('open',open); mBtn.classList.toggle('hide',open); if(open) updateMobile(); }
+  mBtn.addEventListener('click',()=>setMobile(true));
+  document.getElementById('m-x').addEventListener('click',()=>setMobile(false));
+  mMode.addEventListener('click',()=>{ mFull=!mFull; updateMobile(); });
+  document.getElementById('m-prev').addEventListener('click',()=>prev());
+  document.getElementById('m-next').addEventListener('click',()=>next());
+
   function updatePresenter(){
     if(!pw || pw.closed) return;
     try{ pw.document; }catch(e){ pw=null; return; }
@@ -827,6 +872,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     notesBar.innerHTML = '<b>Pontos-guia</b> <span style="opacity:.6;font-size:12px">· a fala completa está na janela do apresentador (P)</span>' + listHtml(pontosOf(slides[index]));
     notesBar.classList.toggle('show', notesOn);
     updatePresenter();
+    if(mPanel.classList.contains('open')) updateMobile();
     try{ history.replaceState(null,'','#'+(index+1)); }catch(e){}
   }
   function next(){ const st=stepsOf(index); if(step<st.length){step++;return render();} if(index<slides.length-1){index++;step=0;render();} }
@@ -869,7 +915,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 
   let tx=0;
   window.addEventListener('touchstart', e=> tx=e.changedTouches[0].clientX, {passive:true});
-  window.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
+  window.addEventListener('touchend', e=>{ if(e.target.closest && e.target.closest('#m-panel')) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
 
   buildToc(); fit();
   const hash=parseInt(location.hash.replace('#',''),10);
