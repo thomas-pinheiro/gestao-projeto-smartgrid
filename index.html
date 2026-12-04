@@ -266,6 +266,37 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 @media (max-width:900px), (pointer:coarse){ #m-btn{ display:block; } }
 #m-btn.hide{ display:none !important; }
 
+.mgrid{ display:grid; grid-template-columns:1fr 1.15fr .9fr; gap:14px; margin-top:6px; align-items:start; }
+.mcol{ display:flex; flex-direction:column; gap:6px; }
+.mh2{ color:#fff; font-weight:900; font-size:13px; letter-spacing:.3px; border-radius:10px; padding:7px 12px; }
+.mi{ cursor:pointer; transition:.12s; display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--line); border-radius:12px; padding:7px 10px; background:#fff; }
+.mi:hover,.mi:focus-visible{ border-color:var(--cyan); background:#F3FBFC; transform:translateY(-1px); outline:none; }
+.mc{ flex:none; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; background:#E3F6F8; color:var(--cyan-dk); border-radius:8px; padding:3px 7px; margin-top:1px; }
+.mt{ font-weight:800; font-size:13.5px; line-height:1.2; }
+.md{ font-weight:600; font-size:11.5px; color:var(--muted); line-height:1.25; margin-top:2px; }
+
+
+/* ===== modal de mensagem ===== */
+#msg-modal{ position:absolute; inset:0; z-index:65; display:none; align-items:center; justify-content:center; background:rgba(15,12,30,.62); backdrop-filter:blur(2px); }
+#msg-modal.open{ display:flex; animation:slideIn .22s ease both; }
+.mm-card{ width:1120px; max-height:600px; background:#fff; border:2px solid var(--cyan); border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.45); display:flex; flex-direction:column; overflow:hidden; }
+.mm-head{ display:flex; align-items:center; gap:14px; padding:14px 22px; background:#E3F6F8; border-bottom:1.5px solid #C5E9ED; }
+.mm-code{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:#fff; background:var(--cyan-dk); border-radius:10px; padding:4px 12px; }
+.mm-ttl{ flex:1; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; letter-spacing:-.5px; line-height:1.1; }
+.mm-fase{ font-size:12.5px; font-weight:800; color:var(--cyan-dk); background:#fff; border:1px solid #C5E9ED; border-radius:999px; padding:4px 12px; white-space:nowrap; }
+.mm-x{ font-family:inherit; font-weight:900; font-size:18px; width:38px; height:38px; border-radius:11px; border:1.5px solid #C5E9ED; background:#fff; color:var(--muted); cursor:pointer; }
+.mm-meta{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; padding:12px 22px; border-bottom:1.5px solid var(--line); background:#FAFEFE; }
+.mm-meta div{ font-size:14px; font-weight:600; line-height:1.3; }
+.mm-meta b{ display:block; font-size:11px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; color:var(--cyan-dk); margin-bottom:2px; }
+.mm-body{ padding:14px 26px 8px; overflow:auto; border-left:6px solid var(--cyan); margin:12px 22px 4px; background:#F8FCFD; border-radius:6px; }
+.mm-body p{ font-size:18px; line-height:1.45; font-weight:600; margin-bottom:10px; }
+.mm-body .ph2{ background:#E6E6FA; color:var(--indigo-dk); font-weight:800; border-radius:6px; padding:0 5px; }
+.mm-body .ph{ background:#FFF3D6; color:var(--amber-dk); font-weight:800; border-radius:6px; padding:0 5px; }
+.mm-legend{ margin:0 22px; font-size:12.5px; font-weight:700; color:var(--soft); }
+.mm-foot{ display:flex; align-items:center; justify-content:space-between; padding:10px 22px 14px; }
+.mm-foot button{ font-family:inherit; font-weight:800; font-size:14px; border:1.5px solid var(--line); border-bottom-width:3px; background:#fff; color:var(--muted); border-radius:12px; padding:8px 16px; cursor:pointer; }
+.mm-foot span{ font-size:13px; font-weight:800; color:var(--soft); }
+
 /* ===== reveal por passos ===== */
 .step{ opacity:0; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease; pointer-events:none; }
 .step.show{ opacity:1; transform:none; pointer-events:auto; }
@@ -304,7 +335,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     <span class="brand"><span class="mk"></span> FDIA · Comunicação de Crise</span>
     <div class="ob-bar"><div class="ob-fill" id="ob-fill"></div></div>
     <span class="speaker" id="speaker"></span>
-    <span class="ob-counter" id="counter">1 / 16</span>
+    <span class="ob-counter" id="counter">1 / 17</span>
   </div>
 
   <!-- 01 — CAPA -->
@@ -393,11 +424,11 @@ strong{ color:var(--indigo-dk); font-weight:800; }
         <div class="card" style="border-bottom-color:var(--cyan)"><h3><small>3 · Quem fala</small>Porta-vozes</h3><p>Centro de Operações, depois Comunicação Social.</p><span class="pg">p. 33 · slide 9</span></div>
         <div class="card" style="border-bottom-color:var(--violet)"><h3><small>4 · Por onde</small>Canal principal e alternativo</h3><p>Dois canais para cada um dos 12 públicos.</p><span class="pg">p. 34 · slide 9</span></div>
         <div class="card" style="border-bottom-color:var(--amber)"><h3><small>5 · Quem aprova</small>Fluxo de 7 etapas</h3><p>Nenhuma mensagem sai sem aprovação.</p><span class="pg">p. 35 · slide 9</span></div>
-        <div class="card" style="border-bottom-color:var(--green)"><h3><small>6 · O que falar</small>13 mensagens-modelo</h3><p>M01 a M13, prontas para preencher.</p><span class="pg">p. 36–43 · slide 10</span></div>
+        <div class="card" style="border-bottom-color:var(--green)"><h3><small>6 · O que falar</small>13 mensagens-modelo</h3><p>M01 a M13, prontas para preencher.</p><span class="pg">p. 36–43 · slides 10 e 11</span></div>
       </div>
       <div class="grid c2" style="margin-top:6px">
         <div class="card" style="border-bottom-color:var(--soft)"><h3><small>Base do plano</small>Cenário e stakeholders</h3><p>Cap. 5 a 7 · p. 19–29 · slides 6 e 7</p></div>
-        <div class="card" style="border-bottom-color:var(--soft)"><h3><small>Como gerenciamos o projeto</small>Planejamento, execução e resultados</h3><p>Cap. 3, 4, 9 e 10 · p. 9–18 e 44–49 · slides 11 a 15</p></div>
+        <div class="card" style="border-bottom-color:var(--soft)"><h3><small>Como gerenciamos o projeto</small>Planejamento, execução e resultados</h3><p>Cap. 3, 4, 9 e 10 · p. 9–18 e 44–49 · slides 13 a 17</p></div>
       </div>
     </div>
   </section>
@@ -436,7 +467,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 06 — STAKEHOLDERS -->
-  <section class="slide blk-plan" data-title="Stakeholders e matriz" data-pontos="12 stakeholders: 6 internos e 6 externos|Registramos papel, necessidade e risco de comunicação|Gerenciar de perto: 6 (inclui regulador e imprensa)|Manter satisfeitos: operador do sistema e Defesa Civil|Mesmo quadrante ≠ mesma necessidade: hospitais têm contato direto e prioritário" data-who="Thomas" data-time="1:15"
+  <section class="slide blk-plan" data-title="Stakeholders e matriz" data-pontos="12 stakeholders: 6 internos e 6 externos|Registramos papel, necessidade e risco de comunicação|Gerenciar de perto: 6 (inclui regulador e imprensa)|Manter satisfeitos: operador do sistema e Defesa Civil|Mesmo quadrante ≠ mesma necessidade: hospitais têm contato direto e prioritário" data-who="Thomas" data-time="1:00"
     data-notes="Identificamos 12 stakeholders, seis internos e seis externos, e para cada um registramos o papel, a necessidade de informação e o risco de comunicação. Classificamos todos por poder e interesse. Seis ficaram em gerenciar de perto, entre eles o regulador e a imprensa. O operador do sistema e a Defesa Civil ficaram em manter satisfeitos. Os consumidores e dois setores internos ficaram em manter informados. Um detalhe importante: estar no mesmo quadrante não significa mesma necessidade. Os hospitais, por exemplo, têm baixo poder formal, mas recebem contato telefônico direto e prioritário, porque a continuidade de serviços essenciais exige atenção diferenciada.">
     <div class="stage top" style="gap:10px">
       <span class="eyebrow"><span class="dot"></span> Stakeholders · 6 internos + 6 externos <span class="star">Relatório · p. 23–29</span></span>
@@ -519,12 +550,26 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     </div>
   </section>
 
+  <!-- 09b — LISTA DAS 13 MENSAGENS -->
+  <section class="slide blk-plan" data-title="As 13 mensagens" data-pontos="Fase 1: 1 mensagem, só interna (M01)|Fase 2: M02 a M04, setores internos, consumidores e hospitais|Fase 3: M05 a M11, de internos até regulador, operador, Defesa Civil e imprensa|Fase 4: M12 e M13, evolução e encerramento|Cada público tem sua mensagem e seu canal|CLIQUE em uma mensagem para abrir o texto completo (← → trocam, Esc fecha)" data-who="Thomas" data-time="1:15"
+    data-notes="Aqui estão as 13 mensagens, organizadas por fase. Na fase 1 há só uma, o alerta interno inicial, M01. Na fase 2, a mobilização institucional, M02, o comunicado inicial aos consumidores, M03, e o alerta aos consumidores críticos, como hospitais, M04. A fase 3 concentra o maior número: a atualização interna depois da confirmação, M05; as atualizações aos consumidores e aos críticos, M06 e M07; a comunicação formal ao regulador, M08; ao operador do sistema, M09; à Defesa Civil, M10; e a nota oficial à imprensa, M11. Na fase 4, a atualização sobre a evolução do incidente, M12, e o comunicado de normalização e encerramento, M13. Cada mensagem tem destinatário, responsável, canal e o texto completo definidos no relatório. Vou abrir duas como exemplo: clicando, vemos o texto pronto, com os trechos em destaque que são preenchidos na hora, só com informação verificada.">
+    <div class="stage top">
+      <span class="eyebrow"><span class="dot"></span> Biblioteca de mensagens <span class="star">Relatório · p. 36–43</span> <span class="star" style="background:var(--cyan-dk)">👆 Clique em uma mensagem para abrir o texto</span></span>
+      <h2 class="title" style="font-size:32px">13 mensagens, uma para cada momento e público</h2>
+      <div class="mgrid">
+        <div class="mcol"><div class="mh2" style="background:var(--indigo)">Fases 1 e 2 · alerta e mobilização</div><div class="mi" data-m="M01" tabindex="0" role="button"><span class="mc">M01</span><div><div class="mt">Alerta interno inicial</div><div class="md">Para: Centro de Operações, TI/OT e Segurança</div></div></div><div class="mi" data-m="M02" tabindex="0" role="button"><span class="mc">M02</span><div><div class="mt">Mobilização institucional</div><div class="md">Para: Diretoria, Jurídico, Comunicação Social, Atendimento</div></div></div><div class="mi" data-m="M03" tabindex="0" role="button"><span class="mc">M03</span><div><div class="mt">Comunicado inicial aos consumidores</div><div class="md">Para: Consumidores residenciais</div></div></div><div class="mi" data-m="M04" tabindex="0" role="button"><span class="mc">M04</span><div><div class="mt">Alerta aos consumidores críticos</div><div class="md">Para: Hospitais e outros críticos</div></div></div></div>
+        <div class="mcol"><div class="mh2" style="background:var(--violet)">Fase 3 · resposta coordenada</div><div class="mi" data-m="M05" tabindex="0" role="button"><span class="mc">M05</span><div><div class="mt">Atualização interna: incidente confirmado</div><div class="md">Para: Todos os setores internos</div></div></div><div class="mi" data-m="M06" tabindex="0" role="button"><span class="mc">M06</span><div><div class="mt">Atualização aos consumidores</div><div class="md">Para: Consumidores residenciais</div></div></div><div class="mi" data-m="M07" tabindex="0" role="button"><span class="mc">M07</span><div><div class="mt">Atualização prioritária aos críticos</div><div class="md">Para: Hospitais e outros críticos</div></div></div><div class="mi" data-m="M08" tabindex="0" role="button"><span class="mc">M08</span><div><div class="mt">Comunicação formal ao regulador</div><div class="md">Para: Regulador do setor elétrico</div></div></div><div class="mi" data-m="M09" tabindex="0" role="button"><span class="mc">M09</span><div><div class="mt">Comunicação ao operador do sistema</div><div class="md">Para: Operador do sistema, quando aplicável</div></div></div><div class="mi" data-m="M10" tabindex="0" role="button"><span class="mc">M10</span><div><div class="mt">Comunicação à Defesa Civil</div><div class="md">Para: Defesa Civil, quando necessário</div></div></div><div class="mi" data-m="M11" tabindex="0" role="button"><span class="mc">M11</span><div><div class="mt">Nota oficial à imprensa</div><div class="md">Para: Imprensa</div></div></div></div>
+        <div class="mcol"><div class="mh2" style="background:var(--green)">Fase 4 · normalização</div><div class="mi" data-m="M12" tabindex="0" role="button"><span class="mc">M12</span><div><div class="mt">Atualização sobre a evolução do incidente</div><div class="md">Para: Internos e externos pertinentes</div></div></div><div class="mi" data-m="M13" tabindex="0" role="button"><span class="mc">M13</span><div><div class="mt">Comunicado de normalização e encerramento</div><div class="md">Para: Todos os pertinentes</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 09 — MENSAGENS -->
-  <section class="slide blk-plan" data-title="Mensagens-modelo" data-pontos="13 mensagens (M01 a M13), todas as fases e públicos|Estrutura fixa: o que se sabe · o que não se sabe · o que fazemos · próxima atualização|Exemplo M06 (consumidores): admite o incidente, diz que a extensão é desconhecida, marca horário|Campos entre colchetes só com informação verificada|Base: Hytönen e Ruoslahti" data-who="Thomas" data-time="1:15"
+  <section class="slide blk-plan" data-title="Mensagens-modelo" data-pontos="13 mensagens (M01 a M13), todas as fases e públicos|Estrutura fixa: o que se sabe · o que não se sabe · o que fazemos · próxima atualização|Exemplo M06 (consumidores): admite o incidente, diz que a extensão é desconhecida, marca horário|Campos entre colchetes só com informação verificada|Base: Hytönen e Ruoslahti" data-who="Thomas" data-time="0:45"
     data-notes="O plano tem 13 mensagens-modelo, de M01 a M13, para as quatro fases e para cada público: alerta interno, comunicado aos consumidores, aos hospitais, ao regulador, ao operador, à Defesa Civil, à imprensa, e os comunicados de acompanhamento e de normalização. Todas seguem a mesma estrutura: o que se sabe, o que não se sabe, o que está sendo feito e quando haverá nova atualização. Aqui vemos a M06, para os consumidores: ela admite o incidente, diz que a extensão ainda é desconhecida e marca o próximo horário. Os campos entre colchetes só são preenchidos com informação verificada. As mensagens foram escritas seguindo os princípios de Hytönen e Ruoslahti: comunicação oportuna, aberta, empática, com responsabilidade.">
     <div class="stage top">
-      <span class="eyebrow"><span class="dot"></span> Biblioteca de mensagens <span class="star">Relatório · p. 36–43</span></span>
-      <h2 class="title">13 mensagens-modelo, uma estrutura fixa</h2>
+      <span class="eyebrow"><span class="dot"></span> Exemplo de mensagem <span class="star">Relatório · p. 39</span></span>
+      <h2 class="title">Toda mensagem segue a mesma estrutura</h2>
       <div class="msglayout" style="margin-top:8px">
         <div>
           <div class="bigstat"><div class="num">M01–M13</div><div class="lbl">nas 4 fases, por stakeholder</div></div>
@@ -571,7 +616,7 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   </section>
 
   <!-- 11 — EXECUÇÃO -->
-  <section class="slide blk-gest" data-title="Planejado × realizado" data-pontos="R06 se materializou: atrasos; intensificamos as tarefas|Simulado de mesa retirado (T15, T16, I8): não era exigido e não coube no prazo|Por isso o plano é proposta, não validada empiricamente|T14: crise de 20/11 não foi apresentada → não aplicável|Demais riscos sob controle, exceto a ferramenta" data-who="Roque" data-time="1:15"
+  <section class="slide blk-gest" data-title="Planejado × realizado" data-pontos="R06 se materializou: atrasos; intensificamos as tarefas|Simulado de mesa retirado (T15, T16, I8): não era exigido e não coube no prazo|Por isso o plano é proposta, não validada empiricamente|T14: crise de 20/11 não foi apresentada → não aplicável|Demais riscos sob controle, exceto a ferramenta" data-who="Roque" data-time="1:00"
     data-notes="Aqui comparamos o planejado com o realizado. O risco que mais nos afetou foi o R06: o prazo curto se materializou e houve atrasos, que tratamos intensificando as tarefas pendentes. Por causa disso, registramos uma mudança de escopo: o simulado de mesa, que tínhamos previsto para validar o plano, foi retirado, junto com os ajustes que dependiam dele e o indicador I8. O simulado não era exigido pelo enunciado, e o prazo não permitiria executá-lo com qualidade. A consequência é que apresentamos o plano como uma proposta ainda não validada empiricamente, e isso aparece nas limitações. A tarefa T14, a resposta à crise de 20/11, ficou como não aplicável, porque a crise não foi apresentada às equipes. Os demais riscos ficaram sob controle, com exceção do uso da ferramenta, que veremos agora.">
     <div class="stage top">
       <span class="eyebrow"><span class="dot"></span> Relatório de execução</span>
@@ -688,12 +733,20 @@ strong{ color:var(--indigo-dk); font-weight:800; }
 
   <!-- CTA -->
   <div class="ob-cta" id="ob-cta-wrap">
-    <span class="foot-hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>T</kbd> sumário · <kbd>N</kbd> fala · <kbd>P</kbd> apresentador · <kbd>F</kbd> tela cheia</span>
+    <span></span>
     <div class="foot-actions">
       <button class="foot-back" id="ob-back">‹ Voltar</button>
       <button class="duo-btn" id="ob-cta">Continuar</button>
     </div>
   </div>
+
+  <div id="msg-modal"><div class="mm-card" id="mm-card">
+    <div class="mm-head"><span class="mm-code" id="mm-code"></span><span class="mm-ttl" id="mm-ttl"></span><span class="mm-fase" id="mm-fase"></span><button class="mm-x" id="mm-x" aria-label="Fechar">✕</button></div>
+    <div class="mm-meta"><div><b>Destinatários</b><span id="mm-p"></span></div><div><b>Responsável</b><span id="mm-r"></span></div><div><b>Canal</b><span id="mm-ch"></span></div></div>
+    <div class="mm-body" id="mm-body"></div>
+    <div class="mm-legend"><span style="background:#FFF3D6;color:var(--amber-dk);font-weight:800;border-radius:6px;padding:0 5px">[amarelo]</span> preencher na hora, só com informação verificada · <span style="background:#E6E6FA;color:var(--indigo-dk);font-weight:800;border-radius:6px;padding:0 5px">[roxo]</span> dado do cenário fictício, a trocar em outra distribuidora ou incidente.</div>
+    <div class="mm-foot"><button id="mm-prev">‹ Anterior</button><span id="mm-pos"></span><button id="mm-next">Próxima ›</button></div>
+  </div></div>
 
   <!-- notas do apresentador -->
   <div class="notes-bar" id="notes-bar"></div>
@@ -853,6 +906,30 @@ strong{ color:var(--indigo-dk); font-weight:800; }
     d.getElementById('p-ttot').textContent = fmt((Date.now()-t0)/1000);
   }
 
+const MSGS=[{"c": "M01", "t": "Alerta interno inicial", "f": "Fase 1 · Detecção e alerta inicial", "p": "Centro de Operações e TI/OT e Segurança", "r": "Centro de Operações", "ch": "Sistema corporativo de comunicação", "tx": ["Foram identificadas, às 08h00, inconsistências nas informações apresentadas pelo sistema de monitoramento da rede elétrica. Até o momento, não foi determinada a origem dessas divergências nem a existência de impactos no fornecimento de energia.", "As equipes responsáveis deverão iniciar a verificação das informações e comunicar os resultados obtidos ao Centro de Operações. Uma nova atualização será realizada às [horário definido] ou antecipadamente, caso sejam identificadas alterações relevantes."]}, {"c": "M02", "t": "Mobilização institucional", "f": "Fase 2 · Avaliação e mobilização", "p": "Diretoria, Jurídico e Conformidade, Comunicação Social e Atendimento ao Consumidor", "r": "Centro de Operações, com apoio de TI/OT e Segurança", "ch": "Sistema corporativo de comunicação e e-mail institucional, conforme o destinatário", "tx": ["Foram confirmadas interrupções no fornecimento de energia em diferentes áreas atendidas pela distribuidora. Também foram identificadas inconsistências nos dados de monitoramento, cuja origem permanece em investigação.", "Ainda não é possível estabelecer uma relação causal entre as inconsistências e todas as interrupções registradas.", "Solicitamos a mobilização dos setores responsáveis para a preparação de uma resposta institucional coordenada. As informações destinadas aos públicos externos deverão se limitar aos fatos verificados.", "A próxima atualização interna ocorrerá às [horário definido]."]}, {"c": "M03", "t": "Comunicado inicial aos consumidores", "f": "Fase 2 · Avaliação e mobilização", "p": "Consumidores residenciais", "r": "Atendimento ao Consumidor, com apoio da Comunicação Social", "ch": "Site institucional e central telefônica de atendimento", "tx": ["A Distribuidora Energia Litoral informa que foram identificadas interrupções no fornecimento de energia em algumas áreas de atendimento.", "Nossas equipes estão acompanhando a situação e trabalhando para identificar as causas das ocorrências. Neste momento, ainda não há uma previsão confirmada para a normalização do fornecimento.", "Reconhecemos os transtornos enfrentados pelos consumidores e reforçamos nosso compromisso com a prestação de informações confiáveis.", "Novas informações serão disponibilizadas às [horário definido], por meio dos nossos canais oficiais."]}, {"c": "M04", "t": "Alerta aos consumidores críticos", "f": "Fase 2 · Avaliação e mobilização", "p": "Consumidores críticos, incluindo hospitais", "r": "Atendimento ao Consumidor, com apoio do Centro de Operações", "ch": "Contato telefônico direto", "tx": ["A Distribuidora Energia Litoral informa que foram registradas interrupções no fornecimento de energia em áreas de atendimento que incluem serviços essenciais.", "A situação está sendo acompanhada pelas equipes responsáveis, e ainda não existe uma previsão confirmada de normalização.", "Recomendamos que a instituição avalie seus procedimentos internos de contingência e mantenha contato com a distribuidora para comunicar necessidades prioritárias.", "Uma nova atualização será realizada às [horário definido] ou imediatamente após a confirmação de informações relevantes para a continuidade dos serviços essenciais."]}, {"c": "M05", "t": "Atualização interna sobre a confirmação do incidente", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Todos os stakeholders internos", "r": "Comunicação Social, com apoio do Centro de Operações e de TI/OT e Segurança", "ch": "Canais corporativos definidos na seção 8.2.2", "tx": ["Às 10h30, foi confirmado um incidente cibernético de injeção de dados falsos (FDIA), que comprometeu parte das informações utilizadas no monitoramento da rede elétrica. A extensão completa do incidente e sua relação com todas as interrupções registradas permanecem em investigação.", "Os setores envolvidos deverão manter suas atividades coordenadas, utilizando exclusivamente informações verificadas e respeitando o fluxo institucional de aprovação das mensagens.", "A próxima atualização interna ocorrerá às [horário definido]."]}, {"c": "M06", "t": "Atualização aos consumidores", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Consumidores residenciais", "r": "Comunicação Social e Atendimento ao Consumidor", "ch": "Site institucional", "tx": ["A Distribuidora Energia Litoral informa que identificou um incidente de segurança cibernética que afetou parte das informações utilizadas no monitoramento da rede elétrica.", "As equipes responsáveis continuam avaliando a situação e acompanhando as interrupções registradas. Ainda não foi determinada a extensão completa do incidente nem sua relação com todas as ocorrências no fornecimento de energia.", "Lamentamos os transtornos enfrentados pelos consumidores e reafirmamos nosso compromisso com a continuidade do fornecimento e a transparência das informações.", "A próxima atualização será disponibilizada às [horário definido], por meio dos canais oficiais da distribuidora."]}, {"c": "M07", "t": "Atualização prioritária aos consumidores críticos", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Consumidores críticos, incluindo hospitais", "r": "Atendimento ao Consumidor, com apoio do Centro de Operações", "ch": "Contato telefônico direto", "tx": ["Foi confirmado um incidente cibernético que comprometeu parte dos dados de monitoramento da rede elétrica. A extensão do incidente permanece em avaliação, assim como seus possíveis impactos sobre o fornecimento de energia.", "A distribuidora está mantendo acompanhamento prioritário das necessidades relacionadas aos serviços essenciais.", "Solicitamos que sejam comunicadas eventuais alterações na situação da instituição que exijam atenção prioritária.", "O próximo contato ocorrerá às [horário definido], podendo ser antecipado diante de mudanças relevantes."]}, {"c": "M08", "t": "Comunicação formal ao regulador", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Regulador do setor elétrico", "r": "Jurídico e Conformidade", "ch": "Canal oficial de comunicação regulatória", "tx": ["A Distribuidora Energia Litoral comunica a confirmação, às 10h30, de um incidente de injeção de dados falsos (FDIA), envolvendo parte das informações utilizadas no monitoramento da rede elétrica.", "Foram registradas interrupções no fornecimento em diferentes áreas de atendimento. Entretanto, a relação causal entre o incidente cibernético e a totalidade das interrupções permanece em investigação.", "A organização está realizando a avaliação dos impactos e a coordenação das medidas institucionais de resposta.", "Informações complementares serão encaminhadas às [horário definido], observando os procedimentos e prazos regulatórios aplicáveis."]}, {"c": "M09", "t": "Comunicação ao operador do sistema elétrico", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Operador do sistema elétrico, quando aplicável", "r": "Centro de Operações", "ch": "Canal institucional de comunicação operacional", "tx": ["A Distribuidora Energia Litoral informa a ocorrência de um incidente que comprometeu parte dos dados utilizados no monitoramento da rede elétrica.", "A extensão do comprometimento e seus possíveis reflexos operacionais permanecem em avaliação.", "As equipes responsáveis estão verificando as informações disponíveis e manterão a comunicação institucional conforme as necessidades de coordenação operacional e as competências das organizações envolvidas.", "Uma nova atualização será encaminhada às [horário definido]."]}, {"c": "M10", "t": "Comunicação à Defesa Civil", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Defesa Civil, quando necessário", "r": "Comunicação Social, com apoio do Centro de Operações e da Diretoria", "ch": "Telefone institucional", "tx": ["A Distribuidora Energia Litoral informa que foram registradas interrupções no fornecimento de energia em áreas que incluem serviços essenciais.", "A extensão dos impactos permanece em avaliação, e ainda não existe uma previsão confirmada de normalização.", "A organização está acompanhando a situação e disponibiliza seus canais institucionais para a coordenação de eventuais ações relacionadas à proteção da população.", "Novas informações serão compartilhadas às [horário definido] ou diante de alterações relevantes na situação."]}, {"c": "M11", "t": "Nota oficial à imprensa", "f": "Fase 3 · Comunicação e resposta coordenada", "p": "Imprensa", "r": "Comunicação Social", "ch": "Envio de nota oficial por e-mail institucional e publicação no site institucional", "tx": ["A Distribuidora Energia Litoral confirma a identificação de um incidente de segurança cibernética que comprometeu parte dos dados utilizados no monitoramento da rede elétrica.", "A empresa mobilizou suas equipes responsáveis para avaliar a extensão do incidente e acompanhar as ocorrências relacionadas ao fornecimento de energia.", "Até o momento, não foi estabelecida uma relação causal entre o incidente e todas as interrupções registradas.", "A distribuidora reconhece os transtornos enfrentados pela população e reafirma seu compromisso com a transparência, a segurança e a continuidade dos serviços.", "Uma nova atualização será divulgada às [horário definido]. As informações oficiais serão disponibilizadas por meio dos canais institucionais da empresa."]}, {"c": "M12", "t": "Atualização sobre a evolução do incidente", "f": "Fase 4 · Acompanhamento e normalização", "p": "Stakeholders internos e externos pertinentes", "r": "Comunicação Social, com apoio dos setores responsáveis", "ch": "Conforme o público destinatário", "tx": ["A Distribuidora Energia Litoral informa que, desde a última atualização, foram confirmadas as seguintes alterações na situação do incidente: [informações verificadas].", "As equipes responsáveis continuam acompanhando a situação e avaliando os impactos ainda existentes.", "Permanecem em investigação os seguintes aspectos: [informações ainda não confirmadas].", "A organização mantém seu compromisso com a continuidade dos serviços e com a divulgação de informações confiáveis.", "A próxima atualização ocorrerá às [horário definido]."]}, {"c": "M13", "t": "Comunicado de normalização e encerramento", "f": "Fase 4 · Acompanhamento e normalização", "p": "Todos os stakeholders pertinentes", "r": "Comunicação Social e Diretoria", "ch": "Conforme o público destinatário", "tx": ["A Distribuidora Energia Litoral informa que, após a avaliação das equipes responsáveis, foi confirmada a normalização de [serviços e áreas efetivamente recuperados].", "As medidas de resposta adotadas permitiram [resultados efetivamente confirmados].", "A organização continuará acompanhando a situação e avaliando as consequências do incidente, com o objetivo de identificar oportunidades de melhoria em seus procedimentos internos.", "Agradecemos a compreensão e a colaboração dos consumidores, das equipes e das instituições envolvidas durante o período de crise.", "Informações complementares sobre a avaliação pós-incidente serão disponibilizadas em [data ou horário definido], quando aplicável.", "Este comunicado somente poderá ser utilizado após a validação técnica e institucional das condições de normalização e encerramento."]}];
+  /* ---------- modal das mensagens ---------- */
+  const modal=document.getElementById('msg-modal'); let mi=-1;
+  const $=id=>document.getElementById(id);
+  function showMsg(i){
+    mi=(i+MSGS.length)%MSGS.length; const m=MSGS[mi];
+    $('mm-code').textContent=m.c; $('mm-ttl').textContent=m.t; $('mm-fase').textContent=m.f;
+    $('mm-p').textContent=m.p; $('mm-r').textContent=m.r; $('mm-ch').textContent=m.ch;
+    $('mm-body').innerHTML=m.tx.map(p=>'<p>'+esc(p).replace(/\[[^\]]+\]/g,'<span class="ph">$&</span>').replace(/Distribuidora Energia Litoral|08h00|10h30/g,'<span class="ph2">[$&]</span>')+'</p>').join('');
+    $('mm-body').scrollTop=0; $('mm-pos').textContent=(mi+1)+' de '+MSGS.length;
+    modal.classList.add('open');
+  }
+  const closeMsg=()=>{ modal.classList.remove('open'); mi=-1; };
+  const msgOpen=()=>modal.classList.contains('open');
+  document.querySelectorAll('.mi[data-m]').forEach(el=>{
+    const go=()=>showMsg(MSGS.findIndex(m=>m.c===el.dataset.m));
+    el.addEventListener('click',go);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); go(); } });
+  });
+  $('mm-x').addEventListener('click',closeMsg);
+  $('mm-prev').addEventListener('click',()=>showMsg(mi-1));
+  $('mm-next').addEventListener('click',()=>showMsg(mi+1));
+  modal.addEventListener('click',e=>{ if(e.target===modal) closeMsg(); });
+
   function fit(){ const s=Math.min(window.innerWidth/W, window.innerHeight/H); scaler.style.transform='scale('+s+')'; }
   window.addEventListener('resize', fit);
 
@@ -893,6 +970,13 @@ strong{ color:var(--indigo-dk); font-weight:800; }
   const toggleToc = ()=> tocPanel.classList.toggle('open');
 
   window.addEventListener('keydown', e=>{
+    if(msgOpen()){
+      if(e.key==='Escape'){ closeMsg(); }
+      else if(e.key==='ArrowRight'){ e.preventDefault(); showMsg(mi+1); }
+      else if(e.key==='ArrowLeft'){ e.preventDefault(); showMsg(mi-1); }
+      else if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key===' '){ e.preventDefault(); $('mm-body').scrollBy(0, e.key==='ArrowUp'?-80:80); }
+      return;
+    }
     switch(e.key){
       case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
       case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
@@ -908,14 +992,14 @@ strong{ color:var(--indigo-dk); font-weight:800; }
         break;
     }
   });
-  cta.addEventListener('click', next);
-  back.addEventListener('click', prev);
+  cta.addEventListener('click', ()=>{ if(msgOpen()) closeMsg(); else next(); });
+  back.addEventListener('click', ()=>{ if(msgOpen()) closeMsg(); else prev(); });
   document.getElementById('toc-toggle').addEventListener('click', toggleToc);
   tocPanel.addEventListener('click', e=>{ if(e.target===tocPanel) tocPanel.classList.remove('open'); });
 
   let tx=0;
   window.addEventListener('touchstart', e=> tx=e.changedTouches[0].clientX, {passive:true});
-  window.addEventListener('touchend', e=>{ if(e.target.closest && e.target.closest('#m-panel')) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
+  window.addEventListener('touchend', e=>{ if(msgOpen() || (e.target.closest && e.target.closest('#m-panel'))) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)(dx<0?next():prev()); }, {passive:true});
 
   buildToc(); fit();
   const hash=parseInt(location.hash.replace('#',''),10);
